@@ -11,6 +11,12 @@ public class PencilCup : MonoBehaviour, IRammable
 {
     public static readonly List<PencilCup> All = new List<PencilCup>();
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        All.Clear();
+    }
+
     [SerializeField] private GameObject[] spawnPrefabs;
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private float spawnInterval = 9f;

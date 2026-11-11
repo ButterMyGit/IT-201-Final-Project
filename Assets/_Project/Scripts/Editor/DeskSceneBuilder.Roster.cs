@@ -127,14 +127,37 @@ public static partial class DeskSceneBuilder
 
     private static void PlaceRoster()
     {
-        PlaceCup(Zone1Cup, new Object[] { JabberPrefab }, 4);
-        PlaceCup(Zone2Cup, new Object[] { JabberPrefab, ColoredPencilPrefabs[0], ColoredPencilPrefabs[1], ColoredPencilPrefabs[2] }, 5);
-        PlaceCup(Zone3Cup, new Object[] { JabberPrefab, ColoredPencilPrefabs[0], ColoredPencilPrefabs[2] }, 5);
-
-        PlacePrefab(CaptainPrefab, Zone1Captain, 180f);
-        PlacePrefab(CaptainPrefab, Zone2Captain, 180f);
-        PlacePrefab(GeneralClickPrefab, GeneralClickSpot, 180f);
+        ZoneCups = new[]
+        {
+            PlaceCup(Zone1Cup, new Object[] { JabberPrefab }, 4),
+            PlaceCup(Zone2Cup, Zone2Roster(), 5),
+            PlaceCup(Zone3Cup, new Object[] { JabberPrefab, ColoredPencilPrefabs[0], ColoredPencilPrefabs[2] }, 5),
+        };
+        ZoneCaptains = new[]
+        {
+            PlacePrefab(CaptainPrefab, Zone1Captain, 180f).GetComponent<PencilEnemy>(),
+            PlacePrefab(CaptainPrefab, Zone2Captain, 180f).GetComponent<PencilEnemy>(),
+            PlacePrefab(GeneralClickPrefab, GeneralClickSpot, 180f).GetComponent<PencilEnemy>(),
+        };
     }
+
+    private static PencilCup[] ZoneCups;
+    private static PencilEnemy[] ZoneCaptains;
+
+    /// <summary>Zone 2 escalates to Colored Pencils (and Stabbers once Feature 5 exists).</summary>
+    private static Object[] Zone2Roster()
+    {
+        var roster = new System.Collections.Generic.List<Object> { JabberPrefab };
+        roster.AddRange(ColoredPencilPrefabs);
+        if (StabberPrefab != null)
+        {
+            roster.Add(StabberPrefab);
+            roster.Add(StabberPrefab);
+        }
+        return roster.ToArray();
+    }
+
+    private static GameObject StabberPrefab;
 
     private static PencilCup PlaceCup(Vector2 xz, Object[] spawns, int maxAlive)
     {

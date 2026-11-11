@@ -6,6 +6,12 @@ public class BrokenPencilHalf : MonoBehaviour
 {
     public static readonly List<BrokenPencilHalf> All = new List<BrokenPencilHalf>();
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        All.Clear();
+    }
+
     [SerializeField] private float length = 20f;
     [SerializeField] private float lifetime = 25f;
 

@@ -11,6 +11,12 @@ public class HUD : MonoBehaviour
 {
     public static HUD Instance { get; private set; }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Instance = null;
+    }
+
     public class Bar
     {
         public RectTransform Fill;

@@ -10,6 +10,12 @@ public class Crumb : MonoBehaviour
 
     public static float DamageMultiplier { get; set; } = 1f;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        DamageMultiplier = 1f;
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         if (spent)

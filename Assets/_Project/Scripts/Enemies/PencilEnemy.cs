@@ -21,6 +21,13 @@ public class PencilEnemy : MonoBehaviour, IRammable
     public static readonly List<PencilEnemy> All = new List<PencilEnemy>();
     public static event Action<PencilEnemy> AnySnapped;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        All.Clear();
+        AnySnapped = null;
+    }
+
     [SerializeField] private Kind kind = Kind.Jabber;
     [SerializeField] private float maxLength = 100f;
     [Tooltip("Damage in a single ram that snaps the tip, then the whole pencil.")]

@@ -11,6 +11,12 @@ public class EraserRubber : MonoBehaviour
 {
     public static EraserRubber Player { get; private set; }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Player = null;
+    }
+
     [SerializeField] private float maxRubber = 100f;
     [SerializeField] private float startRubber = 100f;
     [Tooltip("Scale at zero Rubber, as a fraction of full size.")]

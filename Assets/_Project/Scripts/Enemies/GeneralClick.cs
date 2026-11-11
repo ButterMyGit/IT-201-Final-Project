@@ -10,6 +10,12 @@ public class GeneralClick : PencilEnemy
 {
     public static event Action Defeated;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Defeated = null;
+    }
+
     [Header("Boss")]
     [SerializeField] private int snapsNeeded = 3;
     [SerializeField] private float leadRegrowSeconds = 4f;

@@ -74,6 +74,7 @@ public static partial class DeskSceneBuilder
         BuildPlayerSection();
         BuildCombatSection();
         BuildRosterSection();
+        BuildZonesSection();
 
         SetLayerRecursively(player, playerLayer);
         PrefabUtility.SaveAsPrefabAssetAndConnect(player, Root + "/Prefabs/Player.prefab", InteractionMode.AutomatedAction);
@@ -447,49 +448,18 @@ public static partial class DeskSceneBuilder
         return terrainGO.GetComponent<Terrain>();
     }
 
-    /// <summary>Gentle paper wrinkles everywhere, a few lumpy "crumpled paper" hills, flat around the spawn.</summary>
+    /// <summary>Samples <see cref="DeskHeight"/> (DeskSceneBuilder.Zones.cs) over the heightmap.</summary>
     private static float[,] GenerateHeights()
     {
         int res = HeightmapResolution;
         var heights = new float[res, res];
-        // (x, z) in world units relative to the terrain center, radius, height in units.
-        Vector4[] hills =
-        {
-            new Vector4(40f, 30f, 18f, 7f),
-            new Vector4(-45f, 50f, 22f, 9f),
-            new Vector4(-60f, -35f, 16f, 6f),
-            new Vector4(25f, -60f, 20f, 8f),
-            new Vector4(75f, -10f, 14f, 5f),
-            new Vector4(-15f, 85f, 15f, 6f),
-            new Vector4(85f, 75f, 25f, 10f),
-        };
-
         for (int zi = 0; zi < res; zi++)
         {
             for (int xi = 0; xi < res; xi++)
             {
                 float x = xi / (float)(res - 1) * TerrainSize - TerrainSize * 0.5f;
                 float z = zi / (float)(res - 1) * TerrainSize - TerrainSize * 0.5f;
-
-                float wrinkles = (Mathf.PerlinNoise(x * 0.035f + 11.3f, z * 0.035f + 7.1f) - 0.5f) * 1.2f;
-                float height = 1f + wrinkles;
-
-                foreach (Vector4 hill in hills)
-                {
-                    float d = Vector2.Distance(new Vector2(x, z), new Vector2(hill.x, hill.y)) / hill.z;
-                    if (d < 1f)
-                    {
-                        float falloff = 0.5f * (1f + Mathf.Cos(d * Mathf.PI)); // smooth dome
-                        float crumple = 0.75f + 0.5f * Mathf.PerlinNoise(x * 0.18f + hill.x, z * 0.18f + hill.y);
-                        height += hill.w * falloff * crumple;
-                    }
-                }
-
-                // Keep the spawn area around the center flat.
-                float spawnBlend = Mathf.InverseLerp(10f, 20f, new Vector2(x, z).magnitude);
-                height = Mathf.Lerp(1f, height, spawnBlend);
-
-                heights[zi, xi] = height / TerrainHeight;
+                heights[zi, xi] = Mathf.Clamp01(DeskHeight(x, z) / TerrainHeight);
             }
         }
         return heights;
