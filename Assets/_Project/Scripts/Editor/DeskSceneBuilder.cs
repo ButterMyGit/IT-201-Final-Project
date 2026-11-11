@@ -71,6 +71,7 @@ public static partial class DeskSceneBuilder
 
         // Weeks 2+: one section per feature group (see DeskSceneBuilder.*.cs).
         BuildCoreSection();
+        BuildPlayerSection();
 
         SetLayerRecursively(player, playerLayer);
         PrefabUtility.SaveAsPrefabAssetAndConnect(player, Root + "/Prefabs/Player.prefab", InteractionMode.AutomatedAction);

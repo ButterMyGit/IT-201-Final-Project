@@ -43,7 +43,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3488432766477445781}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: e160e2c17c930074ab9d1f74b2011cc1, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -67,7 +67,7 @@ Rigidbody:
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0.4
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -82,7 +82,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
-  m_Constraints: 80
+  m_Constraints: 0
   m_CollisionDetection: 1
 --- !u!114 &5288017657640708506
 MonoBehaviour:
@@ -96,10 +96,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9d7e4f0019fe1c489efa66cd91903d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EraserPlayerController
-  moveSpeed: 8
-  acceleration: 40
-  deceleration: 30
-  turnSpeed: 540
+  moveSpeed: 10
+  velocityGain: 6
+  maxDriveAcceleration: 18
+  pushHeight: 0.5
+  lowSpeedSideAcceleration: 6
+  hardTurnSideAcceleration: 13
+  turnTorque: 45
+  turnDamping: 7
+  brakeDeceleration: 26
+  brakeRubberPerSecond: 2
+  rightingTiltThreshold: 12
+  rightingMaxSpeed: 5
+  rightingStrength: 14
+  rightingDamping: 3
   cameraTransform: {fileID: 0}
 --- !u!114 &845190922998167771
 MonoBehaviour:
