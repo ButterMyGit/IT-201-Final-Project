@@ -14,8 +14,18 @@ public class EraserCombat : MonoBehaviour
     [Tooltip("Impacts slower than this do nothing.")]
     [SerializeField] private float minImpactSpeed = 3f;
 
+    [Header("Feature 4: side vs point")]
+    [Tooltip("Contacts beyond this fraction of the half-length toward the tip count as the point.")]
+    [SerializeField] private float tipZone = 0.55f;
+    [Tooltip("Approaches whose |dot| with the pencil axis is below this count as side hits.")]
+    [SerializeField] private float sideAlignment = 0.5f;
+    [SerializeField] private float sideMultiplier = 2f;
+    [SerializeField] private float tipMultiplier = 0.4f;
+    [SerializeField] private float tipStabDamage = 10f;
+
     private Rigidbody body;
     private TumbleDash dash;
+    private EraserRubber rubber;
 
     /// <summary>Damage multiplier from upgrades or the shop.</summary>
     public float DamageMultiplier { get; set; } = 1f;
@@ -26,6 +36,7 @@ public class EraserCombat : MonoBehaviour
     {
         body = GetComponent<Rigidbody>();
         dash = GetComponent<TumbleDash>();
+        rubber = GetComponent<EraserRubber>();
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -56,15 +67,62 @@ public class EraserCombat : MonoBehaviour
         }
     }
 
-    /// <summary>Feature 4 decides where the hit landed. Feature 2 alone treats every hit the same.</summary>
-    protected virtual HitZone ClassifyHit(IRammable target, Vector3 contactPoint) => HitZone.Body;
+    /// <summary>
+    /// Feature 4 (Tactical, core): hit the side, not the point. A dot product between the pencil's
+    /// tip axis and the contact point decides where the hit landed: the side takes 2x damage,
+    /// ramming the sharpened tip stabs the eraser instead.
+    /// </summary>
+    private HitZone ClassifyHit(IRammable target, Vector3 contactPoint)
+    {
+        if (target is not PencilEnemy pencil || pencil.Body == null)
+        {
+            return HitZone.Body;
+        }
 
-    protected virtual float ZoneMultiplier(HitZone zone) => 1f;
+        Vector3 axis = pencil.TipDirection;
+        Vector3 toContact = contactPoint - pencil.Body.position;
+        float halfLength = Mathf.Max(0.5f, Vector3.Distance(pencil.TipPosition, pencil.Body.position));
+        float along = Vector3.Dot(toContact, axis) / halfLength; // -1 = back end, +1 = tip
+
+        // How square-on the approach is: 0 = perpendicular to the pencil (a side hit).
+        Vector3 approach = Vector3.ProjectOnPlane(-toContact, Vector3.up).normalized;
+        float alignment = Mathf.Abs(Vector3.Dot(approach, Vector3.ProjectOnPlane(axis, Vector3.up).normalized));
+
+        if (along > tipZone && pencil.CanStab)
+        {
+            return HitZone.Tip;
+        }
+        if (alignment < sideAlignment)
+        {
+            return HitZone.Side;
+        }
+        return HitZone.Body;
+    }
+
+    private float ZoneMultiplier(HitZone zone) => zone switch
+    {
+        HitZone.Side => sideMultiplier,
+        HitZone.Tip => tipMultiplier,
+        _ => 1f,
+    };
 
     /// <summary>Feature 6: downhill rams hit harder.</summary>
     protected virtual float SlopeMultiplier() => 1f;
 
-    protected virtual void OnRamLanded(IRammable target, HitZone zone, float damage)
+    private void OnRamLanded(IRammable target, HitZone zone, float damage)
     {
+        switch (zone)
+        {
+            case HitZone.Tip:
+                // Rammed the point: the pencil stabs back and knocks the eraser away.
+                rubber?.Hit(tipStabDamage, "rammed a pencil tip");
+                Vector3 away = Vector3.ProjectOnPlane(body.position - target.RamTarget.position, Vector3.up).normalized;
+                body.AddForce(away * 6f + Vector3.up * 2f, ForceMode.VelocityChange);
+                HUD.Instance?.Toast("OUCH! You rammed the point. Hit pencils from the side!");
+                break;
+            case HitZone.Side:
+                HUD.Instance?.Toast($"SIDE HIT x{sideMultiplier:0}! {damage:0} damage", 1.2f);
+                break;
+        }
     }
 }
