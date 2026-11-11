@@ -73,6 +73,7 @@ public static partial class DeskSceneBuilder
         BuildCoreSection();
         BuildPlayerSection();
         BuildCombatSection();
+        BuildRosterSection();
 
         SetLayerRecursively(player, playerLayer);
         PrefabUtility.SaveAsPrefabAssetAndConnect(player, Root + "/Prefabs/Player.prefab", InteractionMode.AutomatedAction);
@@ -498,10 +499,11 @@ public static partial class DeskSceneBuilder
 
     private static GameObject BuildPlayer(Terrain terrain, int playerLayer, Material eraserMat)
     {
-        float groundY = terrain.SampleHeight(Vector3.zero) + terrain.transform.position.y;
+        var spawn = new Vector3(PlayerSpawn.x, 0f, PlayerSpawn.y);
+        float groundY = terrain.SampleHeight(spawn) + terrain.transform.position.y;
 
         var player = new GameObject("Player");
-        player.transform.position = new Vector3(0f, groundY + 1.5f, 0f);
+        player.transform.position = new Vector3(spawn.x, groundY + 1.5f, spawn.z);
 
         var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(EraserModelPath));
         model.name = "EraserModel";

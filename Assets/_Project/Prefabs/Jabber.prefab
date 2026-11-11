@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2675756435458957624}
   - component: {fileID: 5429055789209428043}
   - component: {fileID: 6998542071815527189}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Lead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8490196648183679823}
   - component: {fileID: 1810404779695610934}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160,7 +160,9 @@ GameObject:
   - component: {fileID: 7067391355838157166}
   - component: {fileID: 7405154279509545364}
   - component: {fileID: 9993273945443487}
-  m_Layer: 0
+  - component: {fileID: 3146158714450963650}
+  - component: {fileID: 5196768143279747998}
+  m_Layer: 10
   m_Name: Jabber
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -251,6 +253,54 @@ MonoBehaviour:
   capEraserPrefab: {fileID: 816881403243617877, guid: 557e7a2ccc502f44ab822803266cad81, type: 3}
   minVisualLength: 0.35
   hitCooldown: 0.25
+--- !u!195 &3146158714450963650
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4885046341976482352}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.8
+  m_Speed: 3.5
+  m_Acceleration: 20
+  avoidancePriority: 50
+  m_AngularSpeed: 0
+  m_StoppingDistance: 0.5
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.5
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
+--- !u!114 &5196768143279747998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4885046341976482352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0bc2a3bdc85ce64d85e6686c93b603c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JabberAI
+  sightRange: 24
+  leashRadius: 45
+  patrolRadius: 14
+  patrolSpeed: 3
+  chaseSpeed: 5.5
+  turnSpeed: 240
+  jabRange: 5.5
+  windUpTime: 0.6
+  jabTime: 0.25
+  jabDistance: 4
+  recoverTime: 0.9
+  jabDamage: 10
+  bluntDamage: 3
+  knockback: 7
 --- !u!1 &5483318652634481139
 GameObject:
   m_ObjectHideFlags: 0
@@ -260,7 +310,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6848419936727787810}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: TipPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -330,9 +380,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5568371526223589888, guid: 250525500253f434d8e9b1e913289137, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 250525500253f434d8e9b1e913289137, type: 3}
       propertyPath: m_Name
       value: PencilModel
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 250525500253f434d8e9b1e913289137, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7071182760956848314, guid: 250525500253f434d8e9b1e913289137, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -342,6 +400,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: ebb04244c4e80664ab0d1a59a4f03284, type: 2}
+    - target: {fileID: 8513859187771203891, guid: 250525500253f434d8e9b1e913289137, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

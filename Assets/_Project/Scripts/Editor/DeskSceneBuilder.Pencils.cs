@@ -16,7 +16,6 @@ public static partial class DeskSceneBuilder
     private static PencilModelInfo? cachedPencilInfo;
     private static GameObject BrokenPencilPrefab;
     private static GameObject TipDebrisPrefab;
-    private static GameObject JabberPrefab;
 
     private static void BuildCombatSection()
     {
@@ -69,16 +68,18 @@ public static partial class DeskSceneBuilder
         }
         BrokenPencilPrefab = SavePrefab(broken, "BrokenPencil");
 
-        JabberPrefab = BuildPencilEnemyPrefab("Jabber", PencilEnemy.Kind.Jabber, PencilMaterial, 100f, 1f, graphite);
-        PlaceTestPencils();
+        GraphiteMaterial = graphite;
     }
+
+    private static Material GraphiteMaterial;
 
     /// <summary>
     /// Root (kinematic Rigidbody) → Body (hovering, collider, scaled for length) → pencil model + lead tip.
     /// The tip points along the root's +Z.
     /// </summary>
     private static GameObject BuildPencilEnemyPrefab(string name, PencilEnemy.Kind kind, Material material, float length,
-        float scale, Material graphite)
+        float scale, Material graphite, float snapThreshold = 40f, System.Type enemyType = null,
+        System.Action<GameObject> configure = null)
     {
         PencilModelInfo info = GetPencilInfo();
         var root = new GameObject(name);
@@ -106,8 +107,9 @@ public static partial class DeskSceneBuilder
         SetSerialized(hover, "hoverHeight", 0.45f * scale + 0.25f);
         SetSerialized(hover, "bobAmplitude", 0.12f * scale);
 
-        var enemy = root.AddComponent<PencilEnemy>();
+        var enemy = (PencilEnemy)root.AddComponent(enemyType ?? typeof(PencilEnemy));
         SetSerialized(enemy, "kind", kind);
+        SetSerialized(enemy, "snapThreshold", snapThreshold);
         SetSerialized(enemy, "maxLength", length);
         SetSerialized(enemy, "body", body.transform);
         SetSerialized(enemy, "tipPiece", lead);
@@ -115,17 +117,9 @@ public static partial class DeskSceneBuilder
         SetSerialized(enemy, "brokenPrefab", BrokenPencilPrefab);
         SetSerialized(enemy, "tipDebrisPrefab", TipDebrisPrefab);
         SetSerialized(enemy, "capEraserPrefab", CapEraserPrefab.GetComponent<RubberPickup>());
+        configure?.Invoke(root);
+        SetLayerRecursively(root, PencilLayer);
         return SavePrefab(root, name);
-    }
-
-    private static void PlaceTestPencils()
-    {
-        foreach (Vector3 spot in TestPencilSpots())
-        {
-            var pencil = (GameObject)PrefabUtility.InstantiatePrefab(JabberPrefab);
-            pencil.transform.position = GroundPoint(spot.x, spot.z);
-            pencil.transform.rotation = Quaternion.Euler(0f, spot.y, 0f);
-        }
     }
 
     /// <summary>Pencil model under <paramref name="parent"/>, tip along +Z, centered on the parent.</summary>

@@ -31,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 3488432766477445781}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.499817, z: 0}
+  m_LocalPosition: {x: 0, y: 2.6378868, z: -100}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -166,6 +166,11 @@ MonoBehaviour:
   damagePerImpact: 4
   dashMultiplier: 1.6
   minImpactSpeed: 3
+  tipZone: 0.55
+  sideAlignment: 0.5
+  sideMultiplier: 2
+  tipMultiplier: 0.4
+  tipStabDamage: 10
 --- !u!1001 &472124226660823425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -184,7 +189,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 70a9ef205179a7641a62cd0b6437c01e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.0036535785
+      value: 0.00365448
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 70a9ef205179a7641a62cd0b6437c01e, type: 3}
       propertyPath: m_LocalRotation.w
