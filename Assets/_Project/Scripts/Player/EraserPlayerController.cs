@@ -29,6 +29,14 @@ public class EraserPlayerController : MonoBehaviour
     [SerializeField] private float brakeDeceleration = 26f;
     [SerializeField] private float brakeRubberPerSecond = 2f;
 
+    [Header("Tipping")]
+    [Tooltip("Above this speed, hard turns and hard brakes start to tip the eraser.")]
+    [SerializeField] private float tipSpeed = 6.5f;
+    [Tooltip("Angle between travel and steering that counts as a hard turn.")]
+    [SerializeField] private float hardTurnAngle = 75f;
+    [SerializeField] private float turnTipTorque = 40f;
+    [SerializeField] private float brakeTipTorque = 70f;
+
     [Header("Self-righting")]
     [Tooltip("Tilt (degrees) before the self-righting torque kicks in.")]
     [SerializeField] private float rightingTiltThreshold = 12f;
@@ -43,6 +51,7 @@ public class EraserPlayerController : MonoBehaviour
     private Rigidbody body;
     private BoxCollider box;
     private EraserRubber rubber;
+    private TumbleDash dash;
     private Vector2 moveInput;
     private bool brakeHeld;
     private float groundedUntil;
@@ -57,11 +66,13 @@ public class EraserPlayerController : MonoBehaviour
     /// <summary>When true (dialogue, shop), movement input is ignored.</summary>
     public bool InputLocked { get; set; }
 
-    public bool IsGrounded => Time.time < groundedUntil;
+    public bool IsGrounded => Time.time < groundedUntil || ProbeGround();
     public bool IsBraking { get; private set; }
     public Vector3 GroundNormal => groundNormal;
     public float TiltAngle => Vector3.Angle(transform.up, Vector3.up);
     public Rigidbody Body => body;
+    /// <summary>Largest tilt seen since the last reset (debug/tuning aid).</summary>
+    public float MaxTilt { get; set; }
     public Vector2 MoveInput => moveInput;
 
     private void Awake()
@@ -69,6 +80,7 @@ public class EraserPlayerController : MonoBehaviour
         body = GetComponent<Rigidbody>();
         box = GetComponent<BoxCollider>();
         rubber = GetComponent<EraserRubber>();
+        dash = GetComponent<TumbleDash>();
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         body.constraints = RigidbodyConstraints.None; // Week 2: free to tip.
@@ -118,7 +130,8 @@ public class EraserPlayerController : MonoBehaviour
 
         // --- Drive: chase the camera-relative target velocity, pushing ABOVE the center of mass.
         Vector3 direction = GetCameraRelativeDirection(moveInput);
-        if (grounded && upright && !IsBraking)
+        bool dashing = dash != null && dash.IsDashing;
+        if (grounded && upright && !IsBraking && !dashing && direction.sqrMagnitude > 0.0001f)
         {
             Vector3 target = direction * moveSpeed * SpeedMultiplier * SpeedBonus;
             Vector3 accel = (target - horizontal) * velocityGain;
@@ -150,9 +163,28 @@ public class EraserPlayerController : MonoBehaviour
             }
         }
 
+        // --- Tipping: hard turns roll the eraser outward, hard brakes pitch its nose down.
+        float speed = horizontal.magnitude;
+        if (grounded && upright && !dashing && speed > tipSpeed)
+        {
+            float excess = (speed - tipSpeed) * body.mass;
+            if (IsBraking)
+            {
+                Vector3 pitchAxis = Vector3.Cross(Vector3.up, horizontal.normalized);
+                body.AddTorque(pitchAxis * brakeTipTorque * excess, ForceMode.Force);
+            }
+            else if (direction.sqrMagnitude > 0.01f && Vector3.Angle(horizontal, direction) > hardTurnAngle)
+            {
+                Vector3 inward = Vector3.ProjectOnPlane(direction, horizontal.normalized).normalized;
+                Vector3 rollAxis = Vector3.Cross(Vector3.up, -inward);
+                body.AddTorque(rollAxis * turnTipTorque * excess, ForceMode.Force);
+            }
+        }
+
         // --- Self-righting: gentle torque back to upright when tipped and moving slowly.
         float tilt = TiltAngle;
-        if (tilt > rightingTiltThreshold && velocity.magnitude < rightingMaxSpeed)
+        MaxTilt = Mathf.Max(MaxTilt, tilt);
+        if (tilt > rightingTiltThreshold && velocity.magnitude < rightingMaxSpeed && !dashing)
         {
             Vector3 axis = Vector3.Cross(transform.up, Vector3.up);
             if (axis.sqrMagnitude < 0.01f)
@@ -177,6 +209,24 @@ public class EraserPlayerController : MonoBehaviour
                 return;
             }
         }
+    }
+
+    /// <summary>Spherecast down from the center of mass (works while the body sleeps).</summary>
+    private bool ProbeGround()
+    {
+        if (body == null)
+        {
+            return false;
+        }
+        float halfHeight = (box != null ? box.size.y * transform.lossyScale.y : 0.5f) * 0.5f;
+        int mask = ~(1 << gameObject.layer);
+        if (Physics.SphereCast(body.worldCenterOfMass, 0.15f, Vector3.down, out RaycastHit hit, halfHeight + 0.2f, mask,
+                QueryTriggerInteraction.Ignore) && hit.normal.y > 0.55f)
+        {
+            groundNormal = hit.normal;
+            return true;
+        }
+        return false;
     }
 
     public Vector3 GetCameraRelativeDirection(Vector2 input)

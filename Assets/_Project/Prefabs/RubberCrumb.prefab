@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8354331707933907781}
   - component: {fileID: 5736098869936856878}
   - component: {fileID: 324117119965231604}
+  - component: {fileID: 2942691467076203268}
   m_Layer: 0
   m_Name: RubberCrumb
   m_TagString: Untagged
@@ -140,3 +141,16 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
+--- !u!114 &2942691467076203268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595793972077615580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07068814f7ace6340b828a11b04a7a1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Crumb
+  damage: 8

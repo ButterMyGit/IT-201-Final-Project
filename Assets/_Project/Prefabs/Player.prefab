@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 7215491983691035654}
   - component: {fileID: 5288017657640708506}
   - component: {fileID: 845190922998167771}
+  - component: {fileID: 4416816647184321855}
+  - component: {fileID: 4618462817712620660}
   m_Layer: 9
   m_Name: Player
   m_TagString: Untagged
@@ -106,6 +108,10 @@ MonoBehaviour:
   turnDamping: 7
   brakeDeceleration: 26
   brakeRubberPerSecond: 2
+  tipSpeed: 6.5
+  hardTurnAngle: 75
+  turnTipTorque: 40
+  brakeTipTorque: 70
   rightingTiltThreshold: 12
   rightingMaxSpeed: 5
   rightingStrength: 14
@@ -128,6 +134,38 @@ MonoBehaviour:
   minScale: 0.4
   baseMass: 1
   hitInvulnerability: 0.35
+--- !u!114 &4416816647184321855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3488432766477445781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82674536608f66e45b2ec934e3f5c768, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TumbleDash
+  dashSpeed: 15
+  upwardSpeed: 2.5
+  flipSpin: 14
+  cooldown: 1.4
+  dashDuration: 0.9
+--- !u!114 &4618462817712620660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3488432766477445781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3ca1c45e514844459c0d5a1897de646, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EraserCombat
+  damagePerImpact: 4
+  dashMultiplier: 1.6
+  minImpactSpeed: 3
 --- !u!1001 &472124226660823425
 PrefabInstance:
   m_ObjectHideFlags: 0

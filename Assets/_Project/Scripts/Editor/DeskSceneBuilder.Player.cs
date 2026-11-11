@@ -13,10 +13,10 @@ public static partial class DeskSceneBuilder
             grip = new PhysicsMaterial("EraserGrip");
             AssetDatabase.CreateAsset(grip, gripPath);
         }
-        grip.dynamicFriction = 0.45f;
-        grip.staticFriction = 0.7f;
+        grip.dynamicFriction = 0.3f;
+        grip.staticFriction = 0.5f;
         grip.bounciness = 0.05f;
-        grip.frictionCombine = PhysicsMaterialCombine.Average;
+        grip.frictionCombine = PhysicsMaterialCombine.Minimum;
         grip.bounceCombine = PhysicsMaterialCombine.Minimum;
         EditorUtility.SetDirty(grip);
 
