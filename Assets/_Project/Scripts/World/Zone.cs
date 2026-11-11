@@ -33,6 +33,8 @@ public class Zone : MonoBehaviour
     [SerializeField] private RulerBridge exitBridge;
     [SerializeField] private Transform checkpoint;
     [SerializeField] private bool isFinalZone;
+    [Tooltip("Feature 12: the zone is lost when this many scribbles cover it.")]
+    [SerializeField] private int scribbleCapacity = 30;
 
     private bool entered;
     private bool captainDown;
@@ -40,6 +42,8 @@ public class Zone : MonoBehaviour
     public int Number => number;
     public string ZoneName => zoneName;
     public bool IsCleared { get; private set; }
+    /// <summary>The eraser has entered this zone and it isn't cleared yet.</summary>
+    public bool IsActive => entered && !IsCleared;
     public bool IsFinalZone => isFinalZone;
     public PencilCup Spawner => spawner;
     public PencilEnemy Captain => captain;
@@ -47,6 +51,9 @@ public class Zone : MonoBehaviour
     public bool CaptainDown => captainDown;
     /// <summary>Graphite scribbles currently on this zone (maintained by the scribble patches).</summary>
     public int ScribbleCount { get; set; }
+    public int ScribbleCapacity => scribbleCapacity;
+    /// <summary>Feature 12: Scribble Meter fill, 0..1.</summary>
+    public float ScribbleFill => Mathf.Clamp01(ScribbleCount / (float)Mathf.Max(1, scribbleCapacity));
     public float EnteredAt { get; private set; }
     public float ClearedAt { get; private set; }
 
@@ -105,8 +112,15 @@ public class Zone : MonoBehaviour
             Clear();
         }
 
+        if (!IsCleared && entered && ScribbleCount >= scribbleCapacity)
+        {
+            GameManager.Instance?.Lose($"The Scribble Meter filled up: wrong answers cover {zoneName}.");
+        }
+
         if (Current == this)
         {
+            HUD.Instance?.GetBar("scribble", new Color(0.35f, 0.35f, 0.4f))
+                .Set(ScribbleFill, $"Scribble Meter {ScribbleCount}/{scribbleCapacity}");
             HUD.Instance?.SetStat("zone", $"Zone {number}: {zoneName}");
             HUD.Instance?.SetStat("objectives", IsCleared
                 ? "Zone cleared!"

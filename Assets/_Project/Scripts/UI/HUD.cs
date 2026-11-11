@@ -75,6 +75,7 @@ public class HUD : MonoBehaviour
         endTitle.fontSize = 64;
         panel.SetActive(false);
         endPanel.SetActive(false);
+        GetBar("rubber", new Color(1f, 0.45f, 0.62f)); // always the first bar
     }
 
     private void Update()

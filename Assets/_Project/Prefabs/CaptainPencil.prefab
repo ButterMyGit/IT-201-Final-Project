@@ -284,6 +284,7 @@ GameObject:
   - component: {fileID: 4146233047953459477}
   - component: {fileID: 7027001443069814852}
   - component: {fileID: 1743582979230505353}
+  - component: {fileID: 643808352595692541}
   m_Layer: 10
   m_Name: CaptainPencil
   m_TagString: Untagged
@@ -423,6 +424,23 @@ MonoBehaviour:
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
+--- !u!114 &643808352595692541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6873588528151637832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b8abb1f9ac554041aedf8848907985d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PencilScribbler
+  patchPrefab: {fileID: 5326013538025399955, guid: 73bac196fd86ddb4cb5e515887f57fb7, type: 3}
+  baseInterval: 9
+  lengthCost: 3
+  scribbleColor: {r: 0.15, g: 0.15, b: 0.17, a: 1}
+  minLength: 15
 --- !u!1001 &5240928981363760232
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -162,6 +162,7 @@ GameObject:
   - component: {fileID: 9993273945443487}
   - component: {fileID: 3146158714450963650}
   - component: {fileID: 5196768143279747998}
+  - component: {fileID: 7892858301814183688}
   m_Layer: 10
   m_Name: Jabber
   m_TagString: Untagged
@@ -301,6 +302,23 @@ MonoBehaviour:
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
+--- !u!114 &7892858301814183688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4885046341976482352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b8abb1f9ac554041aedf8848907985d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PencilScribbler
+  patchPrefab: {fileID: 5326013538025399955, guid: 73bac196fd86ddb4cb5e515887f57fb7, type: 3}
+  baseInterval: 7
+  lengthCost: 3
+  scribbleColor: {r: 0.15, g: 0.15, b: 0.17, a: 1}
+  minLength: 15
 --- !u!1 &5483318652634481139
 GameObject:
   m_ObjectHideFlags: 0

@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 1173867809839653827}
   - component: {fileID: 5247772284263056147}
   - component: {fileID: 8286282089302142991}
+  - component: {fileID: 9083132396398599915}
   m_Layer: 10
   m_Name: ColoredPencilBlue
   m_TagString: Untagged
@@ -242,6 +243,23 @@ MonoBehaviour:
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
+--- !u!114 &9083132396398599915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3848240385687129060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b8abb1f9ac554041aedf8848907985d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PencilScribbler
+  patchPrefab: {fileID: 5326013538025399955, guid: 73bac196fd86ddb4cb5e515887f57fb7, type: 3}
+  baseInterval: 6
+  lengthCost: 3
+  scribbleColor: {r: 0.15, g: 0.25, b: 0.8, a: 1}
+  minLength: 15
 --- !u!1 &8857127079662041320
 GameObject:
   m_ObjectHideFlags: 0

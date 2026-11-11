@@ -315,6 +315,7 @@ GameObject:
   - component: {fileID: 4985457667188417007}
   - component: {fileID: 5985494495836912625}
   - component: {fileID: 4018724096863757128}
+  - component: {fileID: 3853772047821200945}
   m_Layer: 10
   m_Name: GeneralClick
   m_TagString: Untagged
@@ -460,6 +461,23 @@ MonoBehaviour:
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
+--- !u!114 &3853772047821200945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8487759704845737072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b8abb1f9ac554041aedf8848907985d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PencilScribbler
+  patchPrefab: {fileID: 5326013538025399955, guid: 73bac196fd86ddb4cb5e515887f57fb7, type: 3}
+  baseInterval: 6
+  lengthCost: 3
+  scribbleColor: {r: 0.1, g: 0.1, b: 0.25, a: 1}
+  minLength: 15
 --- !u!1 &8496027797789011130
 GameObject:
   m_ObjectHideFlags: 0

@@ -65,6 +65,7 @@ public static partial class DeskSceneBuilder
 
         StabberPrefab = BuildStabberPrefab();
         PencilCupPrefab = BuildPencilCupPrefab();
+        AddScribblersToRoster();
         BakeNavMesh();
         PlaceRoster();
     }
