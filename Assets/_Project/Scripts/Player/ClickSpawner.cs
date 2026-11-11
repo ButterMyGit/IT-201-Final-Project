@@ -20,6 +20,8 @@ public class ClickSpawner : MonoBehaviour
     [SerializeField] private float launchSpeed = 25f;
     [Tooltip("Seconds before the spawned object is removed.")]
     [SerializeField] private float fixedZLifetime = 10f;
+    [Tooltip("Rubber spent per Crumb Shot (Feature 10).")]
+    [SerializeField] private float crumbRubberCost = 1f;
 
     [Header("Right click: raycast + LayerMask instantiation")]
     [SerializeField] private GameObject raycastPrefab;
@@ -76,6 +78,13 @@ public class ClickSpawner : MonoBehaviour
         if (fixedZPrefab == null)
         {
             Debug.LogWarning("ClickSpawner: no Fixed Z Prefab assigned.", this);
+            return;
+        }
+
+        EraserRubber rubber = EraserRubber.Player;
+        if (rubber != null && !rubber.TrySpend(crumbRubberCost, "Crumb Shot"))
+        {
+            HUD.Instance?.Toast("Not enough Rubber for a Crumb Shot!");
             return;
         }
 

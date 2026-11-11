@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// the textured desk terrain, the Player, the orbit camera, the crosshair and the two spawn prefabs.
 /// Run it from Tools > Erasers Against Pencils > Build Phase 0 Scene. It overwrites Desk.unity.
 /// </summary>
-public static class Phase0SceneBuilder
+public static partial class DeskSceneBuilder
 {
     private const string Root = "Assets/_Project";
     private const string EraserModelPath = Root + "/Art/Models/Eraser/eraser1_Low.fbx";
@@ -25,7 +25,7 @@ public static class Phase0SceneBuilder
     private const float TerrainHeight = 60f;
     private const int HeightmapResolution = 257;
 
-    [MenuItem("Tools/Erasers Against Pencils/Build Phase 0 Scene")]
+    [MenuItem("Tools/Erasers Against Pencils/Build Desk Scene")]
     public static void Build()
     {
         int groundLayer = EnsureLayer("Ground");
@@ -59,16 +59,115 @@ public static class Phase0SceneBuilder
         AssetDatabase.CopyAsset(SourceScenePath, ScenePath);
         Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
 
+        GroundLayer = groundLayer;
+        PlayerLayer = playerLayer;
+        PencilMaterial = pencilMat;
         Terrain terrain = BuildTerrain(groundLayer);
+        DeskTerrain = terrain;
         GameObject player = BuildPlayer(terrain, playerLayer, eraserMat);
+        PlayerObject = player;
         SetUpCamera(player, groundLayer, crumbPrefab, stakePrefab);
         BuildCrosshair();
 
+        // Weeks 2+: one section per feature group (see DeskSceneBuilder.*.cs).
+        BuildCoreSection();
+
+        SetLayerRecursively(player, playerLayer);
+        PrefabUtility.SaveAsPrefabAssetAndConnect(player, Root + "/Prefabs/Player.prefab", InteractionMode.AutomatedAction);
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AddSceneToBuildFirst(ScenePath);
         AssetDatabase.SaveAssets();
-        Debug.Log("Phase0SceneBuilder: built " + ScenePath);
+        Debug.Log("DeskSceneBuilder: built " + ScenePath);
+    }
+
+    // ---------- Shared context for section files ----------
+
+    private static int GroundLayer;
+    private static int PlayerLayer;
+    private static Terrain DeskTerrain;
+    private static GameObject PlayerObject;
+    private static Material PencilMaterial;
+
+    /// <summary>World position on the terrain surface at (x, z), plus an optional lift.</summary>
+    private static Vector3 GroundPoint(float x, float z, float lift = 0f)
+    {
+        var p = new Vector3(x, 0f, z);
+        p.y = DeskTerrain.SampleHeight(p) + DeskTerrain.transform.position.y + lift;
+        return p;
+    }
+
+    /// <summary>A plain URP/Lit colour material saved under Materials/.</summary>
+    private static Material ColorMat(string name, Color color, float smoothness = 0.3f)
+    {
+        return MakeLit(Root + "/Materials/" + name + ".mat", color, null, null, smoothness);
+    }
+
+    /// <summary>A primitive with a material, parented, positioned locally, collider optional.</summary>
+    private static GameObject Prim(PrimitiveType type, string name, Transform parent, Vector3 localPos, Vector3 localScale,
+        Material material, bool keepCollider = true, Vector3? localEuler = null)
+    {
+        GameObject go = GameObject.CreatePrimitive(type);
+        go.name = name;
+        if (parent != null)
+        {
+            go.transform.SetParent(parent, false);
+        }
+        go.transform.localPosition = localPos;
+        go.transform.localScale = localScale;
+        go.transform.localEulerAngles = localEuler ?? Vector3.zero;
+        go.GetComponent<Renderer>().sharedMaterial = material;
+        if (!keepCollider)
+        {
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+        }
+        return go;
+    }
+
+    private static GameObject SavePrefab(GameObject go, string name)
+    {
+        GameObject prefab = PrefabUtility.SaveAsPrefabAsset(go, Root + "/Prefabs/" + name + ".prefab");
+        Object.DestroyImmediate(go);
+        return prefab;
+    }
+
+    private static void SetSerialized(Object target, string field, object value)
+    {
+        var so = new SerializedObject(target);
+        SerializedProperty prop = so.FindProperty(field);
+        if (prop == null)
+        {
+            Debug.LogError($"DeskSceneBuilder: no field '{field}' on {target.GetType().Name}");
+            return;
+        }
+        switch (value)
+        {
+            case Object o: prop.objectReferenceValue = o; break;
+            case float f: prop.floatValue = f; break;
+            case int i when prop.propertyType == SerializedPropertyType.LayerMask: prop.intValue = i; break;
+            case int i: prop.intValue = i; break;
+            case bool b: prop.boolValue = b; break;
+            case string s: prop.stringValue = s; break;
+            case Color c: prop.colorValue = c; break;
+            case Vector3 v: prop.vector3Value = v; break;
+            case System.Enum e: prop.enumValueIndex = System.Convert.ToInt32(e); break;
+            case null: prop.objectReferenceValue = null; break;
+            default: Debug.LogError($"DeskSceneBuilder: unsupported value for {field}"); break;
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    /// <summary>Assigns an array of object references to a serialized array/list field.</summary>
+    private static void SetSerializedArray(Object target, string field, IList<Object> values)
+    {
+        var so = new SerializedObject(target);
+        SerializedProperty prop = so.FindProperty(field);
+        prop.arraySize = values.Count;
+        for (int i = 0; i < values.Count; i++)
+        {
+            prop.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     // ---------- Layers ----------
@@ -287,7 +386,7 @@ public static class Phase0SceneBuilder
 
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(stake, Root + "/Prefabs/PencilStake.prefab");
         Object.DestroyImmediate(stake);
-        Debug.Log($"Phase0SceneBuilder: pencil long axis {longAxis}, tip at {(tipAtMax ? "max" : "min")} end " +
+        Debug.Log($"DeskSceneBuilder: pencil long axis {longAxis}, tip at {(tipAtMax ? "max" : "min")} end " +
                   $"(end radii {radiusAtMin:F3} / {radiusAtMax:F3}).");
         return prefab;
     }
@@ -431,8 +530,6 @@ public static class Phase0SceneBuilder
 
         player.AddComponent<EraserPlayerController>();
         SetLayerRecursively(player, playerLayer);
-
-        PrefabUtility.SaveAsPrefabAssetAndConnect(player, Root + "/Prefabs/Player.prefab", InteractionMode.AutomatedAction);
         return player;
     }
 
@@ -440,7 +537,7 @@ public static class Phase0SceneBuilder
 
     private static void SetUpCamera(GameObject player, int groundLayer, GameObject crumbPrefab, GameObject stakePrefab)
     {
-        Camera cam = Camera.main != null ? Camera.main : Object.FindFirstObjectByType<Camera>();
+        Camera cam = Camera.main != null ? Camera.main : Object.FindAnyObjectByType<Camera>();
         cam.transform.SetPositionAndRotation(player.transform.position + new Vector3(0f, 4f, -8f), Quaternion.Euler(20f, 0f, 0f));
         cam.nearClipPlane = 0.1f;
 

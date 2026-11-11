@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 617801743415587052}
   - component: {fileID: 7215491983691035654}
   - component: {fileID: 5288017657640708506}
+  - component: {fileID: 845190922998167771}
   m_Layer: 9
   m_Name: Player
   m_TagString: Untagged
@@ -100,6 +101,23 @@ MonoBehaviour:
   deceleration: 30
   turnSpeed: 540
   cameraTransform: {fileID: 0}
+--- !u!114 &845190922998167771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3488432766477445781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f64ca66d8c1e71c409494ab667eceef7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EraserRubber
+  maxRubber: 100
+  startRubber: 100
+  minScale: 0.4
+  baseMass: 1
+  hitInvulnerability: 0.35
 --- !u!1001 &472124226660823425
 PrefabInstance:
   m_ObjectHideFlags: 0
