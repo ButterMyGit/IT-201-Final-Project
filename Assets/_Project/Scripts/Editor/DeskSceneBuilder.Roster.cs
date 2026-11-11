@@ -63,6 +63,7 @@ public static partial class DeskSceneBuilder
                 SetSerialized(boss, "minionPrefab", JabberPrefab);
             });
 
+        StabberPrefab = BuildStabberPrefab();
         PencilCupPrefab = BuildPencilCupPrefab();
         BakeNavMesh();
         PlaceRoster();
@@ -131,7 +132,7 @@ public static partial class DeskSceneBuilder
         {
             PlaceCup(Zone1Cup, new Object[] { JabberPrefab }, 4),
             PlaceCup(Zone2Cup, Zone2Roster(), 5),
-            PlaceCup(Zone3Cup, new Object[] { JabberPrefab, ColoredPencilPrefabs[0], ColoredPencilPrefabs[2] }, 5),
+            PlaceCup(Zone3Cup, new Object[] { JabberPrefab, ColoredPencilPrefabs[0], ColoredPencilPrefabs[2], StabberPrefab }, 5),
         };
         ZoneCaptains = new[]
         {

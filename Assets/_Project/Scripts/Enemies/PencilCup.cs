@@ -122,6 +122,10 @@ public class PencilCup : MonoBehaviour, IRammable
             ai.Home = transform.position;
             ai.LeashRadius = leashRadius;
         }
+        if (spawned.TryGetComponent(out StabberAI stabber))
+        {
+            stabber.Home = transform.position;
+        }
         if (spawned.TryGetComponent(out PencilEnemy enemy))
         {
             alive.Add(enemy);
