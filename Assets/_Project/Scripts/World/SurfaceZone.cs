@@ -20,6 +20,14 @@ public class SurfaceZone : MonoBehaviour
         {
             response.Report(kind);
         }
-
+        if (kind == SurfaceKind.Glue)
+        {
+            // Glue bogs down any eraser, rescued allies included.
+            AllyEraser ally = other.GetComponentInParent<AllyEraser>();
+            if (ally != null)
+            {
+                ally.Bog(0.4f);
+            }
+        }
     }
 }

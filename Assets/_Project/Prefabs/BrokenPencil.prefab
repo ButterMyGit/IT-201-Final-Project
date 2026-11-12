@@ -164,7 +164,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1521144811714486542}
+  - {fileID: 3970595035175104068}
   m_Father: {fileID: 6287714395630593942}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &1022215325612184681
@@ -231,7 +231,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BrokenPencilHalf
   length: 20
   lifetime: 25
---- !u!1001 &1339407854562887397
+--- !u!1001 &3499536985250843055
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -300,10 +300,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 250525500253f434d8e9b1e913289137, type: 3}
---- !u!4 &1521144811714486542 stripped
+--- !u!4 &3970595035175104068 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 250525500253f434d8e9b1e913289137, type: 3}
-  m_PrefabInstance: {fileID: 1339407854562887397}
+  m_PrefabInstance: {fileID: 3499536985250843055}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3945398827426785668
 PrefabInstance:

@@ -26,6 +26,7 @@ public class DialogueRunner : MonoBehaviour
     private NPC npc;
     private int node;
     private int closedFrame = -1;
+    private bool freeTapeGiven;
 
     public bool IsOpen => data != null;
     /// <summary>True while any menu (dialogue, shop, report card) has the keyboard.</summary>
@@ -147,8 +148,16 @@ public class DialogueRunner : MonoBehaviour
                 }
                 break;
             case DialogueAction.GiveTape:
-                PlayerInventory.Instance?.AddTapes(1);
-                HUD.Instance?.Toast("+1 Tape Trap");
+                if (!freeTapeGiven)
+                {
+                    freeTapeGiven = true;
+                    PlayerInventory.Instance?.AddTapes(1);
+                    HUD.Instance?.Toast("+1 Tape Trap");
+                }
+                else
+                {
+                    HUD.Instance?.Toast("\"Nice try. One freebie per eraser.\"");
+                }
                 break;
         }
         ActionTriggered?.Invoke(action, speaker);

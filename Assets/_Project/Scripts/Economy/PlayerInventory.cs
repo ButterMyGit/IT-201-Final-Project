@@ -27,6 +27,7 @@ public class PlayerInventory : MonoBehaviour
     private void Update()
     {
         HUD.Instance?.SetStat("tapes", $"Tape Traps: {Tapes}  (right click)");
+        HUD.Instance?.SetStat("allies", $"Allies: {AllyEraser.Followers.Count}/{AllyEraser.MaxFollowers}  (R: {(AllyEraser.HoldOrder ? "holding" : "following")})");
     }
 
     public bool TryUseTape()
