@@ -34,7 +34,7 @@ public class JabberAI : MonoBehaviour
     [SerializeField] private float windUpTime = 0.6f;
     [SerializeField] private float jabTime = 0.25f;
     [SerializeField] private float jabDistance = 4f;
-    [SerializeField] private float recoverTime = 0.9f;
+    [SerializeField] private float recoverTime = 1.6f;
     [SerializeField] private float jabDamage = 10f;
     [SerializeField] private float bluntDamage = 3f;
     [SerializeField] private float knockback = 7f;

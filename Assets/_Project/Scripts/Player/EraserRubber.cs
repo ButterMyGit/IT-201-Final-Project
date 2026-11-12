@@ -23,7 +23,7 @@ public class EraserRubber : MonoBehaviour
     [SerializeField] private float minScale = 0.4f;
     [SerializeField] private float baseMass = 1f;
     [Tooltip("Seconds of invulnerability after a hit (continuous drains ignore this).")]
-    [SerializeField] private float hitInvulnerability = 0.35f;
+    [SerializeField] private float hitInvulnerability = 0.6f;
 
     private Rigidbody body;
     private Vector3 baseScale;

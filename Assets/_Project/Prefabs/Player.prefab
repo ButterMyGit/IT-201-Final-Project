@@ -135,7 +135,7 @@ MonoBehaviour:
   startRubber: 100
   minScale: 0.4
   baseMass: 1
-  hitInvulnerability: 0.35
+  hitInvulnerability: 0.6
 --- !u!114 &4416816647184321855
 MonoBehaviour:
   m_ObjectHideFlags: 0

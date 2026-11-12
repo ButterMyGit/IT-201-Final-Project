@@ -131,7 +131,7 @@ public static partial class DeskSceneBuilder
     {
         ZoneCups = new[]
         {
-            PlaceCup(Zone1Cup, new Object[] { JabberPrefab }, 4),
+            PlaceCup(Zone1Cup, new Object[] { JabberPrefab }, 3),
             PlaceCup(Zone2Cup, Zone2Roster(), 5),
             PlaceCup(Zone3Cup, new Object[] { JabberPrefab, ColoredPencilPrefabs[0], ColoredPencilPrefabs[2], StabberPrefab }, 5),
         };

@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 596926733024971402}
   - component: {fileID: 5652444765771913126}
   - component: {fileID: 5003813868224031501}
-  - component: {fileID: 8300272430934918775}
+  - component: {fileID: 7992338451613050571}
   m_Layer: 10
   m_Name: ColoredPencilRed
   m_TagString: Untagged
@@ -240,11 +240,11 @@ MonoBehaviour:
   windUpTime: 0.45
   jabTime: 0.25
   jabDistance: 4
-  recoverTime: 0.9
+  recoverTime: 1.6
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
---- !u!114 &8300272430934918775
+--- !u!114 &7992338451613050571
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

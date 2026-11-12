@@ -21,7 +21,7 @@ public class PencilCup : MonoBehaviour, IRammable
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private float spawnInterval = 9f;
     [SerializeField] private int maxAlive = 4;
-    [SerializeField] private int initialBurst = 2;
+    [SerializeField] private int initialBurst = 1;
     [SerializeField] private float health = 140f;
     [SerializeField] private float activationRadius = 55f;
     [SerializeField] private float leashRadius = 45f;

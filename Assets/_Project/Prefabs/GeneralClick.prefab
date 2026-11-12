@@ -315,7 +315,7 @@ GameObject:
   - component: {fileID: 4985457667188417007}
   - component: {fileID: 5985494495836912625}
   - component: {fileID: 4018724096863757128}
-  - component: {fileID: 617881523741436447}
+  - component: {fileID: 4508718090951152260}
   m_Layer: 10
   m_Name: GeneralClick
   m_TagString: Untagged
@@ -457,11 +457,11 @@ MonoBehaviour:
   windUpTime: 0.9
   jabTime: 0.25
   jabDistance: 4
-  recoverTime: 0.9
+  recoverTime: 1.6
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
---- !u!114 &617881523741436447
+--- !u!114 &4508718090951152260
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
