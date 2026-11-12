@@ -139,7 +139,7 @@ public class Zone : MonoBehaviour
 
         if (isFinalZone)
         {
-            GameManager.Instance?.Win("You cleared all three zones and snapped General Click's lead three times.");
+            GameManager.Instance?.Win("You cleared all three zones and snapped General Click's lead three times." + (ReportCard.Instance != null ? ReportCard.Instance.Summary() : ""));
             return;
         }
         if (exitBridge != null)

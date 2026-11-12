@@ -22,6 +22,8 @@ public class ClickSpawner : MonoBehaviour
     [SerializeField] private float fixedZLifetime = 10f;
     [Tooltip("Rubber spent per Crumb Shot (Feature 10).")]
     [SerializeField] private float crumbRubberCost = 1f;
+    [Tooltip("Half-angle of the Crumb Spread fan (Feature 9 upgrade).")]
+    [SerializeField] private float spreadDegrees = 8f;
 
     [Header("Right click: raycast + LayerMask instantiation")]
     [SerializeField] private GameObject raycastPrefab;
@@ -92,13 +94,23 @@ public class ClickSpawner : MonoBehaviour
         screenPoint.z = fixedZDistance;
         Vector3 spawnPosition = cam.ScreenToWorldPoint(screenPoint);
 
-        GameObject spawned = Instantiate(fixedZPrefab, spawnPosition, transform.rotation);
-        if (spawned.TryGetComponent(out Rigidbody spawnedBody))
+        // Feature 9 "Crumb Spread" upgrade fans out extra crumbs; one shot still costs 1 Rubber.
+        for (int i = 0; i < CrumbsPerShot; i++)
         {
-            spawnedBody.linearVelocity = transform.forward * launchSpeed;
+            float t = CrumbsPerShot == 1 ? 0f : i / (CrumbsPerShot - 1f) - 0.5f;
+            Quaternion fan = Quaternion.AngleAxis(t * 2f * spreadDegrees, transform.up);
+            Vector3 position = spawnPosition + transform.right * (t * 1.2f);
+            GameObject spawned = Instantiate(fixedZPrefab, position, transform.rotation);
+            if (spawned.TryGetComponent(out Rigidbody spawnedBody))
+            {
+                spawnedBody.linearVelocity = fan * transform.forward * launchSpeed;
+            }
+            Destroy(spawned, fixedZLifetime);
         }
-        Destroy(spawned, fixedZLifetime);
     }
+
+    /// <summary>Crumbs fired per left click (Feature 9 Crumb Spread upgrade sets 3).</summary>
+    public int CrumbsPerShot { get; set; } = 1;
 
     private void SpawnAtRaycastHit()
     {

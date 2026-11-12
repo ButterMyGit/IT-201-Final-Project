@@ -42,6 +42,7 @@ public static partial class DeskSceneBuilder
     private static void BuildSocialSection()
     {
         GameObject.FindAnyObjectByType<GameManager>().gameObject.AddComponent<DialogueRunner>();
+        GameObject.FindAnyObjectByType<GameManager>().gameObject.AddComponent<ReportCard>(); // Feature 9
 
         // --- Mrs. Ruler: one briefing per zone.
         DialogueData ruler1 = Dialogue("MrsRuler_Zone1", "Mrs. Ruler",

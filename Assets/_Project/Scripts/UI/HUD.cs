@@ -75,7 +75,11 @@ public class HUD : MonoBehaviour
         endTitle.fontSize = 64;
         panel.SetActive(false);
         endPanel.SetActive(false);
-        GetBar("rubber", new Color(1f, 0.45f, 0.62f)); // always the first bar
+        // Fixed bar order: Rubber, Scribble Meter, Grinder charge, Highlighter trust.
+        GetBar("rubber", new Color(1f, 0.45f, 0.62f));
+        GetBar("scribble", new Color(0.35f, 0.35f, 0.4f)).Set(0f, "Scribble Meter");
+        GetBar("grinder", new Color(0.45f, 0.65f, 0.95f)).Set(0f, "Grinder");
+        GetBar("trust", new Color(1f, 0.9f, 0.2f)).Set(0.5f, "Highlighter trust");
     }
 
     private void Update()
