@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 9993273945443487}
   - component: {fileID: 3146158714450963650}
   - component: {fileID: 5196768143279747998}
-  - component: {fileID: 4816990039923150487}
+  - component: {fileID: 2496310084589311237}
   m_Layer: 10
   m_Name: Jabber
   m_TagString: Untagged
@@ -302,7 +302,7 @@ MonoBehaviour:
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
---- !u!114 &4816990039923150487
+--- !u!114 &2496310084589311237
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -18,6 +18,9 @@ public class NPC : Interactable
 
     public override string Prompt => $"Talk to {displayName}";
 
+    /// <summary>Hostile Highlighters (Feature 15) won't talk.</summary>
+    public override bool CanInteract => !TryGetComponent(out HighlighterCamp camp) || !camp.IsHostile;
+
     public override void Interact()
     {
         DialogueRunner.Instance?.Open(dialogue, this);

@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 1173867809839653827}
   - component: {fileID: 5247772284263056147}
   - component: {fileID: 8286282089302142991}
-  - component: {fileID: 4298410612861769142}
+  - component: {fileID: 5583061271822468963}
   m_Layer: 10
   m_Name: ColoredPencilBlue
   m_TagString: Untagged
@@ -243,7 +243,7 @@ MonoBehaviour:
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
---- !u!114 &4298410612861769142
+--- !u!114 &5583061271822468963
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

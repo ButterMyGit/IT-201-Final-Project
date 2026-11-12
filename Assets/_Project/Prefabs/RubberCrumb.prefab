@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8354331707933907781}
   - component: {fileID: 5736098869936856878}
   - component: {fileID: 324117119965231604}
-  - component: {fileID: 7241356182442781207}
+  - component: {fileID: 8223208953672426169}
   m_Layer: 0
   m_Name: RubberCrumb
   m_TagString: Untagged
@@ -141,7 +141,7 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
---- !u!114 &7241356182442781207
+--- !u!114 &8223208953672426169
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
