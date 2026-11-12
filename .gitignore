@@ -22,6 +22,8 @@
 /[Rr]ecordings/
 /[Ss]creenshots/
 /ServerData/
+# Burst-generated web plugin output
+/[Dd]ata/
 .utmp/
 *.log
 
