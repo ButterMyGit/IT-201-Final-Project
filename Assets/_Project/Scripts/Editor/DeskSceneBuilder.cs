@@ -75,6 +75,7 @@ public static partial class DeskSceneBuilder
         BuildCombatSection();
         BuildRosterSection();
         BuildZonesSection();
+        BuildSurfacesSection();
 
         SetLayerRecursively(player, playerLayer);
         PrefabUtility.SaveAsPrefabAssetAndConnect(player, Root + "/Prefabs/Player.prefab", InteractionMode.AutomatedAction);

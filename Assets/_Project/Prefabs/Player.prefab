@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 845190922998167771}
   - component: {fileID: 4416816647184321855}
   - component: {fileID: 4618462817712620660}
+  - component: {fileID: 5505717942358938412}
   m_Layer: 9
   m_Name: Player
   m_TagString: Untagged
@@ -171,6 +172,26 @@ MonoBehaviour:
   sideMultiplier: 2
   tipMultiplier: 0.4
   tipStabDamage: 10
+--- !u!114 &5505717942358938412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3488432766477445781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26d6e27a0b3c9da40ad269c4ba3e21a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceResponse
+  normalMaterial: {fileID: 13400000, guid: e160e2c17c930074ab9d1f74b2011cc1, type: 2}
+  slickMaterial: {fileID: 13400000, guid: 4cd41be07107c9f4a8b90cba8671bc89, type: 2}
+  glueMaterial: {fileID: 13400000, guid: 3f85f56fa5e6ff448869d4c8e65f96a2, type: 2}
+  slickGrip: 0.12
+  glueSpeed: 0.35
+  glueDrag: 4
+  sandpaperSpeed: 1.35
+  sandpaperRubberPerSecond: 3
 --- !u!1001 &472124226660823425
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -70,6 +70,11 @@ public class GraphitePatch : MonoBehaviour
         {
             Erase(rubber);
         }
+        else
+        {
+            // Feature 3: graphite is slick; rolling over it without scrubbing makes the eraser slide.
+            rubber.GetComponent<SurfaceResponse>()?.Report(SurfaceKind.Graphite);
+        }
     }
 
     private void Erase(EraserRubber rubber)
