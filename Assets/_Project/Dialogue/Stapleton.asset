@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f30599923b747df4d99d937d78aea555, type: 3}
+  m_Name: Stapleton
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  speaker: Stapleton
+  nodes:
+  - speaker: 
+    text: Stapleton's the name, stapling's the game. Got Shavings? Grinder makes 'em from pencils. I take 'em for traps, Rubber and upgrades.
+    choices:
+    - text: Show me the shop.
+      next: -1
+      action: 1
+    - text: Any freebies?
+      next: 1
+      action: 0
+    - text: Just looking.
+      next: -1
+      action: 0
+  - speaker: 
+    text: Freebies? ...Fine. One roll of tape, on the house. Don't tell the Highlighters.
+    choices:
+    - text: Thanks, Stapleton!
+      next: -1
+      action: 4

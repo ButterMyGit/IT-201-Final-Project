@@ -52,7 +52,7 @@ public class ClickSpawner : MonoBehaviour
         // re-locks the cursor after Esc doesn't also spawn something.
         bool wasLocked = lockedLastFrame;
         lockedLastFrame = Cursor.lockState == CursorLockMode.Locked;
-        if (mouse == null || !wasLocked || !lockedLastFrame)
+        if (mouse == null || !wasLocked || !lockedLastFrame || DialogueRunner.MenuOpen)
         {
             return;
         }

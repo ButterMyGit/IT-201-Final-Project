@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f30599923b747df4d99d937d78aea555, type: 3}
+  m_Name: MrsRuler_Zone3
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  speaker: Mrs. Ruler
+  nodes:
+  - speaker: 
+    text: 'This is it, the Pencil Case. General Click is a mechanical pencil: snap his lead and he just clicks out more. You''ll have to snap him three times.'
+    choices:
+    - text: Any advice?
+      next: 1
+      action: 0
+    - text: Let's end this.
+      next: -1
+      action: 0
+  - speaker: 
+    text: 'Break his tip first, then hit him again before he clicks it back. Side hits, downhill rams, Grinder: use everything. Good luck, eraser.'
+    choices:
+    - text: For the homework!
+      next: -1
+      action: 0

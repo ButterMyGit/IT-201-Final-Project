@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f30599923b747df4d99d937d78aea555, type: 3}
+  m_Name: MrsRuler_Zone1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  speaker: Mrs. Ruler
+  nodes:
+  - speaker: 
+    text: Psst! Down here, dear. Mrs. Ruler, straight edge of this homework sheet. The No. 2 pencils have revolted and they're scribbling wrong answers all over the homework. Finals are tomorrow!
+    choices:
+    - text: What do I have to do?
+      next: 1
+      action: 0
+    - text: How do I fight a pencil?
+      next: 2
+      action: 0
+    - text: Leave it to me.
+      next: -1
+      action: 0
+  - speaker: 
+    text: Every zone has a pencil cup spitting pencils out. Smash the cup, snap the zone's Captain, and erase every last scribble. Do that and I'll lower my ruler so you can cross the trench.
+    choices:
+    - text: And how do I fight them?
+      next: 2
+      action: 0
+    - text: Got it.
+      next: -1
+      action: 0
+  - speaker: 
+    text: Never ram a pencil on its point; hit it from the SIDE and it snaps. Space flips you into a Tumble Dash. Shift brakes hard and scrubs scribbles out. Left click flicks a rubber crumb, right click lays tape, and Q sends Grinder.
+    choices:
+    - text: Thanks, Mrs. Ruler!
+      next: -1
+      action: 0

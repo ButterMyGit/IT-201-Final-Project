@@ -118,7 +118,7 @@ public class GrinderPet : MonoBehaviour
         }
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.qKey.wasPressedThisFrame)
+        if (keyboard != null && keyboard.qKey.wasPressedThisFrame && !DialogueRunner.MenuOpen)
         {
             TryLaunch();
         }

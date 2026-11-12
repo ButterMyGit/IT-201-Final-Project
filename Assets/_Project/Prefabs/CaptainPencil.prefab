@@ -284,7 +284,7 @@ GameObject:
   - component: {fileID: 4146233047953459477}
   - component: {fileID: 7027001443069814852}
   - component: {fileID: 1743582979230505353}
-  - component: {fileID: 4058401314238633687}
+  - component: {fileID: 8935982534645332907}
   m_Layer: 10
   m_Name: CaptainPencil
   m_TagString: Untagged
@@ -424,7 +424,7 @@ MonoBehaviour:
   jabDamage: 10
   bluntDamage: 3
   knockback: 7
---- !u!114 &4058401314238633687
+--- !u!114 &8935982534645332907
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

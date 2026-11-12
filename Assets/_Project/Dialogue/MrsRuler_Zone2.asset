@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f30599923b747df4d99d937d78aea555, type: 3}
+  m_Name: MrsRuler_Zone2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  speaker: Mrs. Ruler
+  nodes:
+  - speaker: 
+    text: 'The Coffee-Stained Desk. Careful: graphite slicks have no grip at all, and glue will stop you dead. That sandpaper strip is a quick shortcut, but it sands you down.'
+    choices:
+    - text: Anyone friendly out here?
+      next: 1
+      action: 0
+    - text: What are Stabbers?
+      next: 2
+      action: 0
+    - text: On my way.
+      next: -1
+      action: 0
+  - speaker: 
+    text: The Highlighter Twins camp to the west. Keep their corner of the desk clean and they'll help you; ram them and they'll turn on you.
+    choices:
+    - text: What are Stabbers?
+      next: 2
+      action: 0
+    - text: Thanks.
+      next: -1
+      action: 0
+  - speaker: 
+    text: Stabbers dive from above. Watch for the dark shadow and get out of it! If one sticks you, tumble hard or send Grinder to pry it out.
+    choices:
+    - text: I'll keep moving.
+      next: -1
+      action: 0
