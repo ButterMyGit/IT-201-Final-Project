@@ -6,8 +6,8 @@ using UnityEngine.InputSystem;
 /// Phase 0 instantiation demo, attached to the Main Camera.
 /// Left click: spawns the Fixed Z prefab a fixed distance in front of the camera at the crosshair
 ///             and launches it forward (later: Crumb Shot).
-/// Right click: raycasts from the crosshair and spawns the Raycast prefab on the surface it hits,
-///              but only when that surface is on one of the Spawn Layers (later: Tape Trap).
+/// Right click: raycasts from the crosshair and places a Tape Trap on the surface it hits,
+///              but only when that surface is on one of the Spawn Layers (Ground).
 /// </summary>
 [RequireComponent(typeof(Camera))]
 public class ClickSpawner : MonoBehaviour
@@ -120,6 +120,13 @@ public class ClickSpawner : MonoBehaviour
         {
             Debug.Log($"ClickSpawner: '{hit.collider.name}' is on layer " +
                       $"'{LayerMask.LayerToName(hit.collider.gameObject.layer)}', which is not in Spawn Layers. Nothing spawned.");
+            return;
+        }
+
+        // Feature 6: each Tape Trap uses one roll from the inventory.
+        if (PlayerInventory.Instance != null && !PlayerInventory.Instance.TryUseTape())
+        {
+            HUD.Instance?.Toast("Out of Tape Traps! Buy more from Stapleton.");
             return;
         }
 

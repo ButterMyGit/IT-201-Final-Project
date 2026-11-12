@@ -14,6 +14,11 @@ public class EraserCombat : MonoBehaviour
     [Tooltip("Impacts slower than this do nothing.")]
     [SerializeField] private float minImpactSpeed = 3f;
 
+    [Header("Feature 6: downhill rams")]
+    [Tooltip("Downhill speed x steepness that gives the full bonus (10 units/s down a 30 degree slope is about 13).")]
+    [SerializeField] private float downhillSpeedForMax = 10f;
+    [SerializeField] private float downhillMaxMultiplier = 2f;
+
     [Header("Feature 4: side vs point")]
     [Tooltip("Contacts beyond this fraction of the half-length toward the tip count as the point.")]
     [SerializeField] private float tipZone = 0.55f;
@@ -106,8 +111,32 @@ public class EraserCombat : MonoBehaviour
         _ => 1f,
     };
 
-    /// <summary>Feature 6: downhill rams hit harder.</summary>
-    protected virtual float SlopeMultiplier() => 1f;
+    /// <summary>
+    /// Feature 6 (Tactical, additional): downhill rams hit harder. The faster the eraser is
+    /// coming down a slope, the bigger the bonus (up to 2x).
+    /// </summary>
+    private float SlopeMultiplier()
+    {
+        // Slope under the eraser and how fast it is travelling down that slope.
+        if (!Physics.Raycast(body.worldCenterOfMass, Vector3.down, out RaycastHit ground, 3f, LayerMask.GetMask("Ground"),
+                QueryTriggerInteraction.Ignore))
+        {
+            return 1f;
+        }
+        Vector3 downhill = Vector3.ProjectOnPlane(Vector3.down, ground.normal);
+        if (downhill.sqrMagnitude < 0.0001f)
+        {
+            return 1f; // flat
+        }
+        float steepness = 1f - ground.normal.y; // 0 flat, ~0.13 at 30 degrees
+        float descent = Mathf.Max(0f, Vector3.Dot(body.linearVelocity, downhill.normalized)) * steepness * 10f;
+        float bonus = Mathf.Clamp01(descent / downhillSpeedForMax) * (downhillMaxMultiplier - 1f);
+        if (bonus > 0.25f)
+        {
+            HUD.Instance?.Toast($"DOWNHILL RAM x{1f + bonus:0.0}!", 1f);
+        }
+        return 1f + bonus;
+    }
 
     private void OnRamLanded(IRammable target, HitZone zone, float damage)
     {
