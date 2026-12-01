@@ -7,7 +7,7 @@ A single-player, third-person Unity (URP) game for IT 201. You play a pink erase
 
 ## How to play
 
-The night before finals, the No. 2 pencils have revolted and are scribbling wrong answers over the homework. Push from the Homework Margin across the Coffee-Stained Desk to the Pencil Case and snap General Click's lead.
+The night before finals, the No. 2 pencils have revolted and are scribbling wrong answers over the homework. The tone is dry and deadpan: tired office supplies doing their jobs. Push from the Homework Margin across the Coffee-Stained Desk to the Pencil Case and snap General Click's lead.
 
 - **Clear a zone:** smash its pencil cup, snap its Captain and erase every leftover scribble. Mrs. Ruler then lowers her ruler into a bridge to the next zone.
 - **Win:** clear all three zones and snap General Click's lead three times.
@@ -24,8 +24,17 @@ The night before finals, the No. 2 pencils have revolted and are scribbling wron
 | Q | Launch Grinder at the pencil under the crosshair |
 | E | Talk, shop, pull out pushpins |
 | R | Allies: toggle follow / hold (restart after win or loss) |
+| Tab (hold) | Show every control |
 | 1–5 | Pick dialogue choices, shop items and upgrades |
 | Esc | Free the cursor (click to lock it again) |
+
+**Allies.** Pinned erasers (Kneaded, Art Gum, Vinyl, Pink Pearl) are freed by ramming their pushpin or pressing E. Up to three follow you. They ram pencils that come close and, when no pencil is near, erase scribbles around you for free, which keeps the Scribble Meter down. Pencils may target them instead of you. R tells them to hold (a HOLD label shows above them) or follow again.
+
+**Surfaces.** Glue, graphite, scribbles and sandpaper only apply when the eraser's center is over the drawn patch, not when its edge brushes one.
+
+## WebGL build
+
+**Tools > Erasers Against Pencils > Build WebGL** (`WebGLBuild`) builds `Desk.unity` into `Builds/WebGL` (gitignored) with Gzip and a decompression fallback, so it runs on Unity Play without server setup. Zip the contents of that folder and upload it at play.unity.com. In the browser, click the game once to lock the cursor; Esc releases it.
 
 ## The 15 features
 
