@@ -13,7 +13,7 @@ public enum SurfaceKind
 /// Feature 3 (Physics, additional): graphite slicks and glue puddles, opposite surface physics.
 /// Graphite swaps the eraser onto a zero-friction material and kills its grip, so it slides;
 /// glue swaps it onto a sticky material, caps its speed and adds heavy drag, so it bogs down.
-/// Surfaces report themselves every physics step; this applies the strongest one.
+/// Each physics step it checks the surface under the eraser's center and applies the strongest one.
 /// </summary>
 [RequireComponent(typeof(EraserPlayerController))]
 public class SurfaceResponse : MonoBehaviour
@@ -37,7 +37,6 @@ public class SurfaceResponse : MonoBehaviour
     private Collider bodyCollider;
     private Rigidbody body;
     private EraserRubber rubber;
-    private readonly float[] lastSeen = new float[4];
 
     public SurfaceKind Current { get; private set; } = SurfaceKind.Normal;
 
@@ -47,27 +46,16 @@ public class SurfaceResponse : MonoBehaviour
         bodyCollider = GetComponent<Collider>();
         body = GetComponent<Rigidbody>();
         rubber = GetComponent<EraserRubber>();
-        for (int i = 0; i < lastSeen.Length; i++)
-        {
-            lastSeen[i] = -10f;
-        }
     }
 
-    /// <summary>Called by surfaces from OnTriggerStay.</summary>
-    public void Report(SurfaceKind kind)
-    {
-        lastSeen[(int)kind] = Time.time;
-    }
-
-    private bool Touching(SurfaceKind kind) => Time.time - lastSeen[(int)kind] < 0.12f;
+    /// <summary>The eraser's center, the point that decides which surface it is on.</summary>
+    public Vector3 Center => bodyCollider != null ? bodyCollider.bounds.center : transform.position;
 
     private void FixedUpdate()
     {
-        // Glue wins over graphite (it's stickier), then graphite, then sandpaper.
-        SurfaceKind next = Touching(SurfaceKind.Glue) ? SurfaceKind.Glue
-            : Touching(SurfaceKind.Graphite) ? SurfaceKind.Graphite
-            : Touching(SurfaceKind.Sandpaper) ? SurfaceKind.Sandpaper
-            : SurfaceKind.Normal;
+        // Only the surface directly under the eraser's center counts, so brushing the edge of a
+        // puddle does nothing. Glue wins over graphite (it's stickier), then sandpaper.
+        SurfaceKind next = SurfaceZone.At(Center);
 
         if (next != Current)
         {

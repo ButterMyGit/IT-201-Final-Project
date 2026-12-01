@@ -21,10 +21,6 @@ public static partial class DeskSceneBuilder
                 new Vector3(2.4f - i * 0.4f, 0.01f, 0.18f), graphite, false, new Vector3(0f, 25f + i * 50f, 0f));
             stroke.layer = 2;
         }
-        var trigger = patch.AddComponent<BoxCollider>();
-        trigger.isTrigger = true;
-        trigger.size = new Vector3(2.6f, 1.6f, 2.2f);
-        trigger.center = new Vector3(0f, 0.7f, 0f);
         var component = patch.AddComponent<GraphitePatch>();
         SetSerialized(component, "visual", visual.GetComponent<Renderer>());
         return SavePrefab(patch, "GraphitePatch");

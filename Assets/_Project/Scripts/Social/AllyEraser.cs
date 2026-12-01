@@ -105,6 +105,10 @@ public class AllyEraser : MonoBehaviour, IRammable
             return;
         }
         HandleOrders();
+        if (SurfaceZone.At(transform.position) == SurfaceKind.Glue)
+        {
+            Bog(0.4f); // glue bogs allies too, only once they are on it
+        }
         agent.speed = speed * (Time.time < boggedUntil ? 0.35f : 1f);
 
         Transform player = GameManager.Instance != null ? GameManager.Instance.PlayerTransform : null;

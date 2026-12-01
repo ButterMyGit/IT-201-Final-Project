@@ -7,7 +7,6 @@ using UnityEngine;
 /// the eraser erases it by dashing or braking over it (0.5 Rubber each, charges the Grinder).
 /// Feature 3 makes the graphite slick: an eraser rolling over it loses its grip.
 /// </summary>
-[RequireComponent(typeof(Collider))]
 public class GraphitePatch : MonoBehaviour
 {
     public static readonly List<GraphitePatch> All = new List<GraphitePatch>();
@@ -34,7 +33,6 @@ public class GraphitePatch : MonoBehaviour
 
     private void Start()
     {
-        GetComponent<Collider>().isTrigger = true;
         zone = Zone.All.Find(z => z.Contains(transform.position));
         if (zone != null)
         {
@@ -52,35 +50,56 @@ public class GraphitePatch : MonoBehaviour
         }
     }
 
-    private void OnTriggerStay(Collider other)
+    /// <summary>True when a point (an eraser's center) is over the drawn scribble.</summary>
+    public bool IsUnder(Vector3 point, float margin = 0f)
     {
-        if (erased)
+        return !erased && SurfaceZone.FootprintContains(visual != null ? visual.transform : transform, true, point, margin);
+    }
+
+    /// <summary>Feature 3: graphite is slick wherever a scribble is drawn.</summary>
+    public static bool AnyUnder(Vector3 point)
+    {
+        foreach (GraphitePatch patch in All)
+        {
+            if (patch.IsUnder(point))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void Update()
+    {
+        EraserRubber rubber = EraserRubber.Player;
+        if (erased || rubber == null)
         {
             return;
         }
-        EraserRubber rubber = other.GetComponentInParent<EraserRubber>();
-        if (rubber == null || rubber != EraserRubber.Player)
+        // Erasing needs the eraser's center over the scribble while dashing or braking,
+        // so the nose brushing the edge of a scribble does nothing.
+        if (!rubber.TryGetComponent(out SurfaceResponse surface) || !IsUnder(surface.Center, 0.3f))
         {
             return;
         }
-        var controller = rubber.GetComponent<EraserPlayerController>();
-        var dash = rubber.GetComponent<TumbleDash>();
-        bool scrubbing = (dash != null && dash.IsDashing) || (controller != null && controller.IsBraking);
-        if (scrubbing)
+        bool dashing = rubber.TryGetComponent(out TumbleDash dash) && dash.IsDashing;
+        bool braking = rubber.TryGetComponent(out EraserPlayerController controller) && controller.IsBraking;
+        if (dashing || braking)
         {
             Erase(rubber);
         }
-        else
-        {
-            // Feature 3: graphite is slick; rolling over it without scrubbing makes the eraser slide.
-            rubber.GetComponent<SurfaceResponse>()?.Report(SurfaceKind.Graphite);
-        }
+    }
+
+    /// <summary>Erased by a rescued ally: no Rubber cost to the player.</summary>
+    public void EraseByAlly()
+    {
+        Erase(null);
     }
 
     private void Erase(EraserRubber rubber)
     {
         erased = true;
-        rubber.Drain(eraseCost, "erasing");
+        rubber?.Drain(eraseCost, "erasing");
         if (zone != null)
         {
             zone.ScribbleCount = Mathf.Max(0, zone.ScribbleCount - 1);

@@ -24,7 +24,7 @@ public static partial class DeskSceneBuilder
         Prim(PrimitiveType.Cylinder, "RollCore", visual, new Vector3(1.2f, 0.31f, 1.2f), new Vector3(0.45f, 0.26f, 0.45f), roll, false);
         var trigger = trap.AddComponent<BoxCollider>();
         trigger.isTrigger = true;
-        trigger.size = new Vector3(3.4f, 2.5f, 3.4f);
+        trigger.size = new Vector3(2.6f, 2.5f, 2.6f); // roughly the crossed tape strips
         trigger.center = new Vector3(0f, 1.2f, 0f);
         var tapeTrap = trap.AddComponent<TapeTrap>();
         SetSerialized(tapeTrap, "visual", visual);
@@ -58,16 +58,11 @@ public static partial class DeskSceneBuilder
                 sand, false);
             seg.transform.rotation = Quaternion.FromToRotation(Vector3.up, n);
             seg.layer = 2;
+            // Each grit segment is its own rectangle footprint, so only the strip itself counts.
+            var zone = seg.AddComponent<SurfaceZone>();
+            SetSerialized(zone, "kind", SurfaceKind.Sandpaper);
+            SetSerialized(zone, "footprint", seg.transform);
+            SetSerialized(zone, "round", false);
         }
-        Vector2 mid = (start + end) * 0.5f;
-        var trigger = new GameObject("SandpaperTrigger");
-        trigger.transform.SetParent(strip.transform, false);
-        trigger.transform.position = GroundPoint(mid.x, mid.y, 2f);
-        trigger.layer = 2;
-        var box = trigger.AddComponent<BoxCollider>();
-        box.isTrigger = true;
-        box.size = new Vector3(5f, 10f, length);
-        var zone = trigger.AddComponent<SurfaceZone>();
-        SetSerialized(zone, "kind", SurfaceKind.Sandpaper);
     }
 }

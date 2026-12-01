@@ -73,12 +73,11 @@ public static partial class DeskSceneBuilder
         GameObject visual = Prim(PrimitiveType.Cylinder, "Visual", go.transform, Vector3.zero, new Vector3(d, 0.02f, d * 0.75f), material, false,
             new Vector3(0f, Random.Range(0f, 180f), 0f));
         visual.layer = 2;
-        var trigger = go.AddComponent<BoxCollider>();
-        trigger.isTrigger = true;
-        trigger.size = new Vector3(d * 0.8f, 2f, d * 0.8f);
-        trigger.center = new Vector3(0f, 0.8f, 0f);
+        // No trigger: the eraser's center is tested against the visual's exact footprint.
         var zone = go.AddComponent<SurfaceZone>();
         SetSerialized(zone, "kind", kind);
+        SetSerialized(zone, "footprint", visual.transform);
+        SetSerialized(zone, "round", true);
     }
 
     private static PhysicsMaterial PhysicsMat(string name, float dynamic, float stat, PhysicsMaterialCombine combine)
