@@ -101,7 +101,7 @@ public class Zone : MonoBehaviour
                 {
                     GameManager.Instance.SetCheckpoint(checkpoint.position, checkpoint.rotation);
                 }
-                HUD.Instance?.Toast($"ZONE {number}: {zoneName.ToUpper()}", 3f);
+                HUD.Instance?.Toast($"Zone {number}: {zoneName}", 3f);
                 Entered?.Invoke(this);
                 AnyEntered?.Invoke(this);
             }
@@ -114,7 +114,7 @@ public class Zone : MonoBehaviour
 
         if (!IsCleared && entered && ScribbleCount >= scribbleCapacity)
         {
-            GameManager.Instance?.Lose($"The Scribble Meter filled up: wrong answers cover {zoneName}.");
+            GameManager.Instance?.Lose($"The Scribble Meter filled. {zoneName} is now mostly wrong answers.");
         }
 
         if (Current == this)
@@ -123,9 +123,9 @@ public class Zone : MonoBehaviour
                 .Set(ScribbleFill, $"Scribble Meter {ScribbleCount}/{scribbleCapacity}");
             HUD.Instance?.SetStat("zone", $"Zone {number}: {zoneName}");
             HUD.Instance?.SetStat("objectives", IsCleared
-                ? "Zone cleared!"
-                : $"Cup {(SpawnerBroken ? "SMASHED" : $"{spawner.HealthFraction * 100f:0}%")} · " +
-                  $"{(captain is GeneralClick boss ? $"General Click {(captainDown ? "DOWN" : $"{boss.SnapsTaken}/{boss.SnapsNeeded} snaps")}" : $"Captain {(captainDown ? "DOWN" : "up")}")} · " +
+                ? "Zone cleared."
+                : $"Cup {(SpawnerBroken ? "broken" : $"{spawner.HealthFraction * 100f:0}%")} · " +
+                  $"{(captain is GeneralClick boss ? $"General Click {(captainDown ? "down" : $"{boss.SnapsTaken}/{boss.SnapsNeeded} snaps")}" : $"Captain {(captainDown ? "down" : "up")}")} · " +
                   $"Scribbles {ScribbleCount}");
         }
     }
@@ -139,13 +139,13 @@ public class Zone : MonoBehaviour
 
         if (isFinalZone)
         {
-            GameManager.Instance?.Win("You cleared all three zones and snapped General Click's lead three times." + (ReportCard.Instance != null ? ReportCard.Instance.Summary() : ""));
+            GameManager.Instance?.Win("All three zones cleared. General Click is out of lead." + (ReportCard.Instance != null ? ReportCard.Instance.Summary() : ""));
             return;
         }
         if (exitBridge != null)
         {
             exitBridge.Lower();
         }
-        HUD.Instance?.Toast($"ZONE {number} CLEARED! The ruler bridge is lowering...", 4f);
+        HUD.Instance?.Toast($"Zone {number} cleared. Mrs. Ruler lowers herself into a bridge.", 4f);
     }
 }

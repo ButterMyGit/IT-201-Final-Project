@@ -14,36 +14,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   speaker: The Highlighter Twins
   nodes:
-  - speaker: Sunny (yellow)
-    text: Ugh, graphite EVERYWHERE. Hey, you. Are you with the pencils?
+  - speaker: The yellow one
+    text: Graphite. On everything. Are you with the pencils?
     choices:
-    - text: I'm here to erase every last one of them.
+    - text: I'm here to erase all of them.
       next: 1
       action: 2
-    - text: What's it to you?
+    - text: Who's asking?
       next: 2
       action: 3
     - text: I could use some help.
       next: 3
       action: 0
-  - speaker: Rosy (pink)
-    text: Finally! Keep our corner clean and we'll mark every pencil for you. Maybe Stapleton will even give you our friends' discount.
+  - speaker: The pink one
+    text: Good. Keep our corner clean and we'll highlight every pencil out there. Stapleton might even give you our discount. He likes us. Mostly.
     choices:
     - text: Deal.
       next: -1
       action: 0
-  - speaker: Rosy (pink)
-    text: Rude. We'll be watching you, eraser. Ram us and you'll regret it.
+  - speaker: The pink one
+    text: We're asking. And we'll remember. Ram us and you'll be very visible for the rest of the night.
     choices:
-    - text: ...
+    - text: Noted.
       next: -1
       action: 0
-  - speaker: Sunny (yellow)
-    text: Help? Earn it. Erase the scribbles around our camp and we'll talk.
+  - speaker: The yellow one
+    text: Help costs. Erase the scribbles around our camp and then we'll talk.
     choices:
     - text: I'll clean up.
       next: -1
       action: 2
-    - text: Forget it.
+    - text: No thanks.
       next: -1
       action: 0

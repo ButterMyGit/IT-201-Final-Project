@@ -40,8 +40,8 @@ public class ShopKeeper : MonoBehaviour
 
     private static readonly (Item item, string name, string description, int price, bool oneTime)[] Stock =
     {
-        (Item.TapeTraps, "Tape Traps x2", "Snare pencils at chokepoints", 12, false),
-        (Item.Rubber, "Rubber +30", "Patch yourself up", 15, false),
+        (Item.TapeTraps, "Tape Traps x2", "Sticks pencils in place for a few seconds", 12, false),
+        (Item.Rubber, "Rubber +30", "Some of you back", 15, false),
         (Item.SharperCrumbs, "Sharper Crumbs", "Crumb Shots deal 75% more damage", 35, true),
         (Item.QuickTumble, "Quick Tumble", "Tumble Dash recharges 35% faster", 35, true),
         (Item.HardenedRubber, "Hardened Rubber", "Rams deal 25% more damage", 45, true),
@@ -52,7 +52,7 @@ public class ShopKeeper : MonoBehaviour
     public void Open()
     {
         open = this;
-        message = "\"Take your time. Staples aren't going anywhere.\"";
+        message = "\"Take your time. I'm bolted to the desk.\"";
         DialogueRunner.LockPlayer(true);
         Refresh();
     }
@@ -103,11 +103,11 @@ public class ShopKeeper : MonoBehaviour
         GrinderPet wallet = GrinderPet.Instance;
         if (entry.oneTime && Bought[index])
         {
-            message = $"\"You already have {entry.name}.\"";
+            message = $"\"You already own {entry.name}. I checked.\"";
         }
         else if (wallet == null || !wallet.TrySpendShavings(price))
         {
-            message = $"\"{entry.name} is {price} Shavings. Come back when Grinder's been busy.\"";
+            message = $"\"{entry.name} is {price} Shavings. I don't do credit.\"";
         }
         else
         {
@@ -116,7 +116,7 @@ public class ShopKeeper : MonoBehaviour
             {
                 Bought[index] = true;
             }
-            message = $"\"{entry.name}! Pleasure doing business.\" *ka-CHUNK*";
+            message = $"\"{entry.name}. Sold. No refunds, no receipts.\"";
             Refresh();
             return true;
         }

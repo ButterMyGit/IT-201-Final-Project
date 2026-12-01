@@ -235,7 +235,7 @@ public class StabberAI : MonoBehaviour
             ClearMarker();
             state = State.Stuck;
             stateUntil = Time.time + stuckTime;
-            HUD.Instance?.Toast("The Stabber missed and is stuck in the desk. Ram it!", 1.5f);
+            HUD.Instance?.Toast("The Stabber missed and is stuck in the desk. Ram it while it thinks about that.", 1.5f);
         }
     }
 
@@ -265,7 +265,7 @@ public class StabberAI : MonoBehaviour
         joint.enableCollision = false;
 
         rubber.Hit(impactDamage, "impaled by a Stabber");
-        HUD.Instance?.Toast("IMPALED! Tumble Dash (Space) hard to throw it off, or send the Grinder (Q).", 3f);
+        HUD.Instance?.Toast("You have been impaled. Tumble Dash (Space) to shake it off, or send the Grinder (Q).", 3f);
     }
 
     private void UpdateImpaling()
@@ -312,7 +312,7 @@ public class StabberAI : MonoBehaviour
         rootBody.AddForce((away + Vector3.up) * 6f + throwDirection * 2f, ForceMode.VelocityChange);
         rootBody.AddTorque(Random.insideUnitSphere * 8f, ForceMode.VelocityChange);
         victim = null;
-        HUD.Instance?.Toast("Stabber thrown off!", 1.5f);
+        HUD.Instance?.Toast("Stabber removed.", 1.5f);
     }
 
     private void Recover()

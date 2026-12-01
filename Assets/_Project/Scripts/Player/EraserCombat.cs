@@ -133,7 +133,7 @@ public class EraserCombat : MonoBehaviour
         float bonus = Mathf.Clamp01(descent / downhillSpeedForMax) * (downhillMaxMultiplier - 1f);
         if (bonus > 0.25f)
         {
-            HUD.Instance?.Toast($"DOWNHILL RAM x{1f + bonus:0.0}!", 1f);
+            HUD.Instance?.Toast($"Downhill ram. x{1f + bonus:0.0}", 1f);
         }
         return 1f + bonus;
     }
@@ -147,10 +147,10 @@ public class EraserCombat : MonoBehaviour
                 rubber?.Hit(tipStabDamage, "rammed a pencil tip");
                 Vector3 away = Vector3.ProjectOnPlane(body.position - target.RamTarget.position, Vector3.up).normalized;
                 body.AddForce(away * 6f + Vector3.up * 2f, ForceMode.VelocityChange);
-                HUD.Instance?.Toast("OUCH! You rammed the point. Hit pencils from the side!");
+                HUD.Instance?.Toast("You rammed the sharp end. Hit pencils from the side.");
                 break;
             case HitZone.Side:
-                HUD.Instance?.Toast($"SIDE HIT x{sideMultiplier:0}! {damage:0} damage", 1.2f);
+                HUD.Instance?.Toast($"Side hit. x{sideMultiplier:0}, {damage:0} damage.", 1.2f);
                 break;
         }
     }

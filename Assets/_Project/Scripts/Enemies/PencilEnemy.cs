@@ -149,7 +149,7 @@ public class PencilEnemy : MonoBehaviour, IRammable
         }
         Length = Mathf.Max(1f, Length - damage * 0.25f);
         UpdateVisual();
-        HUD.Instance?.Toast($"SNAP! {DisplayName}'s tip broke off");
+        HUD.Instance?.Toast($"{DisplayName} lost its point. Figuratively, too.");
         TipSnappedEvent?.Invoke(this);
     }
 
@@ -191,7 +191,7 @@ public class PencilEnemy : MonoBehaviour, IRammable
             }
         }
 
-        HUD.Instance?.Toast($"SNAP! {DisplayName} broke in half");
+        HUD.Instance?.Toast($"{DisplayName} snapped. It had it coming.");
         Snapped?.Invoke(this);
         AnySnapped?.Invoke(this);
         Destroy(gameObject);

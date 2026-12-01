@@ -66,7 +66,7 @@ public class HighlighterCamp : MonoBehaviour
     {
         if (Vector3.Distance(patch.transform.position, campPosition) < campRadius)
         {
-            ChangeTrust(trustPerErase, "You cleaned up near the Highlighters' camp");
+            ChangeTrust(trustPerErase, "You tidied near the Highlighters' camp");
         }
     }
 
@@ -89,7 +89,7 @@ public class HighlighterCamp : MonoBehaviour
     /// <summary>Called by a Highlighter twin when the eraser rams it.</summary>
     public void OnRammed()
     {
-        ChangeTrust(-trustPerRam, "HEY! The Highlighters didn't like that");
+        ChangeTrust(-trustPerRam, "The Highlighters noticed that");
     }
 
     public void ChangeTrust(float delta, string reason)
@@ -104,16 +104,16 @@ public class HighlighterCamp : MonoBehaviour
         if (!IsHostile && trust <= hostileAt)
         {
             IsHostile = true;
-            HUD.Instance?.Toast("The Highlighter Twins turn HOSTILE! Erase near their camp to calm them.", 3f);
+            HUD.Instance?.Toast("The Highlighter Twins are now hostile. Erasing near their camp might win them back.", 3f);
         }
         else if (IsHostile && trust >= hostileAt + 15f)
         {
             IsHostile = false;
-            HUD.Instance?.Toast("The Highlighter Twins calm down and head home.", 2.5f);
+            HUD.Instance?.Toast("The Highlighter Twins have lost interest and gone home.", 2.5f);
         }
         if (!wasFriendly && IsFriendly)
         {
-            HUD.Instance?.Toast("The Highlighter Twins trust you! Pencils are highlighted and Stapleton gives you their discount.", 3.5f);
+            HUD.Instance?.Toast("The Highlighter Twins trust you. Pencils are now highlighted, and Stapleton gives you their discount.", 3.5f);
         }
     }
 
@@ -121,7 +121,7 @@ public class HighlighterCamp : MonoBehaviour
     {
         ShopKeeper.PriceMultiplier = IsFriendly ? 1f - discount : 1f;
         HUD.Instance?.GetBar("trust", new Color(1f, 0.9f, 0.2f))
-            .Set(trust / 100f, $"Highlighter trust {trust:0}{(IsFriendly ? " (friends)" : IsHostile ? " (HOSTILE)" : "")}");
+            .Set(trust / 100f, $"Highlighter trust {trust:0}{(IsFriendly ? " (friends)" : IsHostile ? " (hostile)" : "")}");
 
         UpdateMarkers();
         UpdateHostility();

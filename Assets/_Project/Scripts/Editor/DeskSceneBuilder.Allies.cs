@@ -7,10 +7,10 @@ public static partial class DeskSceneBuilder
 {
     private static readonly (string name, Color tint, Vector2 xz)[] PinnedAllies =
     {
-        ("Kneady", new Color(0.65f, 0.65f, 0.7f), new Vector2(-32f, -80f)),
-        ("Gummy", new Color(0.45f, 0.65f, 1f), new Vector2(42f, -34f)),
-        ("Vinny", new Color(0.95f, 0.95f, 0.95f), new Vector2(-22f, 22f)),
-        ("Pinky", new Color(1f, 0.6f, 0.8f), new Vector2(-24f, 72f)),
+        ("Kneaded", new Color(0.65f, 0.65f, 0.7f), new Vector2(-32f, -80f)),
+        ("Art Gum", new Color(0.45f, 0.65f, 1f), new Vector2(42f, -34f)),
+        ("Vinyl", new Color(0.95f, 0.95f, 0.95f), new Vector2(-22f, 22f)),
+        ("Pink Pearl", new Color(1f, 0.6f, 0.8f), new Vector2(-24f, 72f)),
     };
 
     private static void BuildAlliesSection()
@@ -23,7 +23,7 @@ public static partial class DeskSceneBuilder
         var root = new GameObject("PinnedAllies").transform;
         foreach (var (allyName, tint, xz) in PinnedAllies)
         {
-            Material mat = MakeLit(Root + $"/Materials/Ally{allyName}.mat", tint,
+            Material mat = MakeLit(Root + $"/Materials/Ally{allyName.Replace(" ", "")}.mat", tint,
                 Tex(TexRoot + "/Eraser/eraser1_Base_color.jpg"), Tex(TexRoot + "/Eraser/eraser1_Normal_DirectX.jpg"), 0.15f);
 
             var ally = new GameObject(allyName);
@@ -48,7 +48,6 @@ public static partial class DeskSceneBuilder
             box.size = new Vector3(Mathf.Abs(box.size.x), Mathf.Abs(box.size.y), Mathf.Abs(box.size.z));
             var rb = ally.AddComponent<Rigidbody>();
             rb.isKinematic = true;
-            AddEyes(ally.transform, new Vector3(0f, placed.size.y + 0.05f, placed.extents.z * 0.6f), 0.15f, 0.22f);
 
             var agent = ally.AddComponent<NavMeshAgent>();
             agent.radius = 0.8f;

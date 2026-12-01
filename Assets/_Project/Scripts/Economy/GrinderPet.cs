@@ -198,7 +198,7 @@ public class GrinderPet : MonoBehaviour
     {
         if (Charge < launchCost)
         {
-            HUD.Instance?.Toast($"Grinder needs {launchCost:0}% charge. Erase scribbles to charge it!");
+            HUD.Instance?.Toast($"The Grinder needs {launchCost:0}% charge. Erasing scribbles charges it.");
             return;
         }
         PencilEnemy best = null;
@@ -226,12 +226,12 @@ public class GrinderPet : MonoBehaviour
         }
         if (best == null)
         {
-            HUD.Instance?.Toast("Aim the crosshair at a pencil to launch Grinder.");
+            HUD.Instance?.Toast("Aim at a pencil first. The Grinder needs a target.");
             return;
         }
         Charge -= launchCost;
         Latch(best, null, true);
-        HUD.Instance?.Toast("GRINDER, GO!", 1f);
+        HUD.Instance?.Toast("Grinder dispatched.", 1f);
     }
 
     private void Latch(PencilEnemy pencil, BrokenPencilHalf half, bool isLaunch)
@@ -276,7 +276,7 @@ public class GrinderPet : MonoBehaviour
                 if (stabber != null && stabber.IsImpaling)
                 {
                     stabber.Release(Vector3.up);
-                    HUD.Instance?.Toast("Grinder pried the Stabber out!", 1.5f);
+                    HUD.Instance?.Toast("The Grinder pried the Stabber out of you.", 1.5f);
                 }
             }
         }

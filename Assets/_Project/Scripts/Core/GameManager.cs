@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
         {
             playerBody = rubber.GetComponent<Rigidbody>();
             SetCheckpoint(rubber.transform.position, rubber.transform.rotation);
-            rubber.Depleted += () => Lose("Your Rubber wore down to nothing.");
+            rubber.Depleted += () => Lose("You wore yourself down to nothing. Erasers do that.");
         }
     }
 
@@ -63,7 +63,7 @@ public class GameManager : MonoBehaviour
 
         if (playerBody != null && playerBody.position.y < killPlaneY)
         {
-            Respawn("You fell off the desk.");
+            Respawn("You fell off the desk. The floor is not part of the assignment.");
         }
     }
 
@@ -96,7 +96,7 @@ public class GameManager : MonoBehaviour
         }
         IsOver = true;
         Won = false;
-        EndGame("YOU LOSE", reason);
+        EndGame("Homework lost", reason);
     }
 
     public void Win(string summary)
@@ -107,7 +107,7 @@ public class GameManager : MonoBehaviour
         }
         IsOver = true;
         Won = true;
-        EndGame("THE HOMEWORK IS SAVED!", summary);
+        EndGame("Homework intact", summary + "\n\nNobody will thank you.");
     }
 
     private void EndGame(string title, string body)

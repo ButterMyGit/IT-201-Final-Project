@@ -30,14 +30,6 @@ public static partial class DeskSceneBuilder
         AssignMaterial(model, sharpener);
         Bounds b = RendererBounds(model);
         model.transform.position -= b.center - pivot.position;
-        // Eyes so Grinder reads as a pet.
-        Material white = ColorMat("EyeWhite", Color.white, 0.6f);
-        Material black = ColorMat("EyePupil", Color.black, 0.6f);
-        for (int side = -1; side <= 1; side += 2)
-        {
-            GameObject eye = Prim(PrimitiveType.Sphere, "Eye", grinder.transform, new Vector3(side * 0.18f, 0.3f, 0.4f), Vector3.one * 0.2f, white, false);
-            Prim(PrimitiveType.Sphere, "Pupil", eye.transform, new Vector3(0f, 0f, 0.35f), Vector3.one * 0.5f, black, false);
-        }
 
         var pet = grinder.AddComponent<GrinderPet>();
         SetSerialized(pet, "model", pivot);

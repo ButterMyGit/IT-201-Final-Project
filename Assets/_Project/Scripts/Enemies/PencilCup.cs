@@ -155,7 +155,7 @@ public class PencilCup : MonoBehaviour, IRammable
         }
         else if (effective > 0f)
         {
-            HUD.Instance?.Toast($"Pencil cup cracked! ({HealthFraction * 100f:0}% left)", 1.2f);
+            HUD.Instance?.Toast($"The pencil cup cracks. {HealthFraction * 100f:0}% left.", 1.2f);
         }
         return true;
     }
@@ -164,7 +164,7 @@ public class PencilCup : MonoBehaviour, IRammable
     {
         IsBroken = true;
         health = 0f;
-        HUD.Instance?.Toast("PENCIL CUP SMASHED! No more pencils from this cup.", 3f);
+        HUD.Instance?.Toast("Pencil cup broken. No more pencils from that one.", 3f);
         if (visuals != null)
         {
             // Scatter the cup pieces.

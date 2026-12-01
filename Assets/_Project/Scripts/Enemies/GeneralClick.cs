@@ -45,7 +45,7 @@ public class GeneralClick : PencilEnemy
         {
             regrowAt = -1f;
             RestoreTip();
-            HUD.Instance?.Toast("*click* General Click regenerated his lead!");
+            HUD.Instance?.Toast("Click. General Click advanced a fresh lead.");
         }
 
         Transform player = GameManager.Instance != null ? GameManager.Instance.PlayerTransform : null;
@@ -72,14 +72,14 @@ public class GeneralClick : PencilEnemy
         SnapsTaken++;
         if (SnapsTaken >= snapsNeeded)
         {
-            HUD.Instance?.Toast("GENERAL CLICK'S LEAD IS SNAPPED FOR GOOD!", 4f);
+            HUD.Instance?.Toast("General Click is out of lead. He did not plan for that.", 4f);
             Defeated?.Invoke();
             base.FullSnap(hitDirection);
             return;
         }
 
         // Not yet: he clicks out fresh lead and is back to full length.
-        HUD.Instance?.Toast($"Lead snapped! ({SnapsTaken}/{snapsNeeded}) *click click*", 3f);
+        HUD.Instance?.Toast($"Lead snapped. {SnapsTaken} of {snapsNeeded}. He clicks out more.", 3f);
         Length = MaxLength;
         regrowAt = Time.time + leadRegrowSeconds * 0.5f;
         UpdateVisual();
@@ -98,6 +98,6 @@ public class GeneralClick : PencilEnemy
         {
             ai.Home = transform.position;
         }
-        HUD.Instance?.Toast("General Click calls in reinforcements!");
+        HUD.Instance?.Toast("General Click calls for backup. Middle management.");
     }
 }

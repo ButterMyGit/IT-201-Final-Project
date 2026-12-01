@@ -63,13 +63,13 @@ public class SurfaceResponse : MonoBehaviour
             switch (Current)
             {
                 case SurfaceKind.Graphite:
-                    HUD.Instance?.Toast("Slick graphite! No grip...", 1.2f);
+                    HUD.Instance?.Toast("Graphite. No grip.", 1.2f);
                     break;
                 case SurfaceKind.Glue:
-                    HUD.Instance?.Toast("Glue! You're bogged down.", 1.2f);
+                    HUD.Instance?.Toast("Glue. You are now a slower eraser.", 1.2f);
                     break;
                 case SurfaceKind.Sandpaper:
-                    HUD.Instance?.Toast("Sandpaper shortcut: fast, but it grinds your Rubber!", 1.5f);
+                    HUD.Instance?.Toast("Sandpaper. Faster, and it files you down.", 1.5f);
                     break;
             }
         }

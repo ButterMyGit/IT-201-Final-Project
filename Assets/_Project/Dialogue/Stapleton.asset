@@ -15,20 +15,20 @@ MonoBehaviour:
   speaker: Stapleton
   nodes:
   - speaker: 
-    text: Stapleton's the name, stapling's the game. Got Shavings? Grinder makes 'em from pencils. I take 'em for traps, Rubber and upgrades.
+    text: Stapleton. I sell things. You pay in Shavings, which the Grinder makes out of pencils. Traps, Rubber, upgrades. No haggling, I'm bolted down.
     choices:
-    - text: Show me the shop.
+    - text: Show me what you've got.
       next: -1
       action: 1
-    - text: Any freebies?
+    - text: Anything free?
       next: 1
       action: 0
     - text: Just looking.
       next: -1
       action: 0
   - speaker: 
-    text: Freebies? ...Fine. One roll of tape, on the house. Don't tell the Highlighters.
+    text: Free. ...One roll of tape. It's slightly dented. Don't make it a habit.
     choices:
-    - text: Thanks, Stapleton!
+    - text: Thanks, Stapleton.
       next: -1
       action: 4

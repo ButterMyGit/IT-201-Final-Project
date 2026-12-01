@@ -86,7 +86,7 @@ public class ClickSpawner : MonoBehaviour
         EraserRubber rubber = EraserRubber.Player;
         if (rubber != null && !rubber.TrySpend(crumbRubberCost, "Crumb Shot"))
         {
-            HUD.Instance?.Toast("Not enough Rubber for a Crumb Shot!");
+            HUD.Instance?.Toast("Not enough Rubber to spare for a Crumb Shot.");
             return;
         }
 
@@ -138,7 +138,7 @@ public class ClickSpawner : MonoBehaviour
         // Feature 6: each Tape Trap uses one roll from the inventory.
         if (PlayerInventory.Instance != null && !PlayerInventory.Instance.TryUseTape())
         {
-            HUD.Instance?.Toast("Out of Tape Traps! Buy more from Stapleton.");
+            HUD.Instance?.Toast("Out of Tape Traps. Stapleton sells more.");
             return;
         }
 

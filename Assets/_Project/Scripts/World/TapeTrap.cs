@@ -30,7 +30,7 @@ public class TapeTrap : MonoBehaviour
         }
         snared.Add(pencil);
         pencil.Disable(snareSeconds);
-        HUD.Instance?.Toast($"{pencil.DisplayName} is stuck in your tape! Hit it from the side!", 1.5f);
+        HUD.Instance?.Toast($"{pencil.DisplayName} is stuck in the tape. Hit it from the side.", 1.5f);
         if (visual != null)
         {
             visual.localScale = Vector3.Scale(visual.localScale, new Vector3(0.9f, 1f, 0.9f));

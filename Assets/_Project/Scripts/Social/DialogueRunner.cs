@@ -156,7 +156,7 @@ public class DialogueRunner : MonoBehaviour
                 }
                 else
                 {
-                    HUD.Instance?.Toast("\"Nice try. One freebie per eraser.\"");
+                    HUD.Instance?.Toast("\"One free roll per eraser. I keep records.\"");
                 }
                 break;
         }

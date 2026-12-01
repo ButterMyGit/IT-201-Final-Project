@@ -15,7 +15,7 @@ MonoBehaviour:
   speaker: Mrs. Ruler
   nodes:
   - speaker: 
-    text: Psst! Down here, dear. Mrs. Ruler, straight edge of this homework sheet. The No. 2 pencils have revolted and they're scribbling wrong answers all over the homework. Finals are tomorrow!
+    text: Down here. Mrs. Ruler. Twelve inches of experience. The No. 2 pencils are rewriting tonight's homework. Badly. Finals are tomorrow, so naturally this is happening now.
     choices:
     - text: What do I have to do?
       next: 1
@@ -23,21 +23,21 @@ MonoBehaviour:
     - text: How do I fight a pencil?
       next: 2
       action: 0
-    - text: Leave it to me.
+    - text: I'll handle it.
       next: -1
       action: 0
   - speaker: 
-    text: Every zone has a pencil cup spitting pencils out. Smash the cup, snap the zone's Captain, and erase every last scribble. Do that and I'll lower my ruler so you can cross the trench.
+    text: Each zone has a pencil cup producing pencils. Break the cup, snap the zone's Captain, and erase every scribble. Then I lie down across the trench and you walk on me. It's fine. It's what I'm for.
     choices:
-    - text: And how do I fight them?
+    - text: And the fighting part?
       next: 2
       action: 0
-    - text: Got it.
+    - text: Understood.
       next: -1
       action: 0
   - speaker: 
-    text: Never ram a pencil on its point; hit it from the SIDE and it snaps. Space flips you into a Tumble Dash. Shift brakes hard and scrubs scribbles out. Left click flicks a rubber crumb, right click lays tape, and Q sends Grinder.
+    text: Hit pencils from the side. The pointy end is pointy; that's the whole design. Space is a Tumble Dash. Shift brakes and scrubs out whatever you're sitting on. Left click flicks a crumb, right click lays tape, Q sends the Grinder. Hold Tab if you forget. You will.
     choices:
-    - text: Thanks, Mrs. Ruler!
+    - text: Thank you, Mrs. Ruler.
       next: -1
       action: 0

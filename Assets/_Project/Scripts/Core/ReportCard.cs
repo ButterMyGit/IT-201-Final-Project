@@ -127,7 +127,7 @@ public class ReportCard : MonoBehaviour
     {
         shown = result;
         menuOpen = true;
-        menuMessage = result.Stars > 0 ? $"You earned {result.Stars} Gold Star{(result.Stars > 1 ? "s" : "")}!" : "No stars this time. Faster, cleaner, fewer dents!";
+        menuMessage = result.Stars > 0 ? $"{result.Stars} Gold Star{(result.Stars > 1 ? "s" : "")}. Try not to let it go to your head." : "No stars. The rubric was very clear.";
         DialogueRunner.ReportCardMenuOpen = true;
         DialogueRunner.LockPlayer(true);
         Time.timeScale = 0f;
@@ -191,7 +191,7 @@ public class ReportCard : MonoBehaviour
                 case 0:
                     CrumbSpread = true;
                     Camera.main.GetComponent<ClickSpawner>().CrumbsPerShot = 3;
-                    menuMessage = "Crumb Spread unlocked: every Crumb Shot fires three crumbs!";
+                    menuMessage = "Crumb Spread. Each Crumb Shot now fires three crumbs.";
                     break;
                 case 1:
                     BounceHop = true;
@@ -199,7 +199,7 @@ public class ReportCard : MonoBehaviour
                     {
                         dash.BounceHop = 4.5f;
                     }
-                    menuMessage = "Bounce Hop unlocked: Tumble Dashes bounce you up and over trouble!";
+                    menuMessage = "Bounce Hop. Tumble Dashes now leave the ground a little.";
                     break;
                 default:
                     GrinderSpeed = true;
@@ -207,7 +207,7 @@ public class ReportCard : MonoBehaviour
                     {
                         GrinderPet.Instance.SpeedMultiplier = 1.6f;
                     }
-                    menuMessage = "Grinder Speed unlocked: Grinder flies and grinds 60% faster!";
+                    menuMessage = "Grinder Speed. The Grinder flies and grinds 60% faster. It did not ask for this.";
                     break;
             }
             Refresh();
@@ -227,7 +227,7 @@ public class ReportCard : MonoBehaviour
         body.Append($"<b>[2]</b> Bounce Hop {(BounceHop ? "(OWNED)" : "")}  <i>dashes bounce higher</i>\n");
         body.Append($"<b>[3]</b> Grinder Speed {(GrinderSpeed ? "(OWNED)" : "")}  <i>Grinder flies and grinds faster</i>\n\n");
         body.Append("<i>[E] Continue</i>");
-        HUD.Instance?.ShowPanel($"REPORT CARD · Zone {shown.Zone}: {shown.ZoneName}", body.ToString());
+        HUD.Instance?.ShowPanel($"Report card · Zone {shown.Zone}: {shown.ZoneName}", body.ToString());
     }
 
     /// <summary>Every zone's grade, for the win screen.</summary>

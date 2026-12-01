@@ -15,7 +15,7 @@ MonoBehaviour:
   speaker: Mrs. Ruler
   nodes:
   - speaker: 
-    text: 'The Coffee-Stained Desk. Careful: graphite slicks have no grip at all, and glue will stop you dead. That sandpaper strip is a quick shortcut, but it sands you down.'
+    text: The Coffee-Stained Desk. Nobody has wiped it since September. Graphite spills have no grip, glue holds on to you, and the sandpaper strip is faster if you don't mind being filed down.
     choices:
     - text: Anyone friendly out here?
       next: 1
@@ -23,11 +23,11 @@ MonoBehaviour:
     - text: What are Stabbers?
       next: 2
       action: 0
-    - text: On my way.
+    - text: Noted.
       next: -1
       action: 0
   - speaker: 
-    text: The Highlighter Twins camp to the west. Keep their corner of the desk clean and they'll help you; ram them and they'll turn on you.
+    text: The Highlighter Twins camp to the west. Keep their corner clean and they'll mark pencils for you. Ram them and they'll mark you instead. They take marking very seriously.
     choices:
     - text: What are Stabbers?
       next: 2
@@ -36,8 +36,8 @@ MonoBehaviour:
       next: -1
       action: 0
   - speaker: 
-    text: Stabbers dive from above. Watch for the dark shadow and get out of it! If one sticks you, tumble hard or send Grinder to pry it out.
+    text: Stabbers drop from above. You'll see a shadow first. Move out of the shadow; that's the entire strategy. If one sticks you anyway, tumble hard or send the Grinder to pry it out.
     choices:
-    - text: I'll keep moving.
+    - text: Move out of the shadow. Got it.
       next: -1
       action: 0

@@ -15,17 +15,17 @@ MonoBehaviour:
   speaker: Mrs. Ruler
   nodes:
   - speaker: 
-    text: 'This is it, the Pencil Case. General Click is a mechanical pencil: snap his lead and he just clicks out more. You''ll have to snap him three times.'
+    text: The Pencil Case. General Click lives here. He's a mechanical pencil, so when you snap his lead he clicks out more. Three times. He's very proud of it.
     choices:
     - text: Any advice?
       next: 1
       action: 0
-    - text: Let's end this.
+    - text: Let's get this over with.
       next: -1
       action: 0
   - speaker: 
-    text: 'Break his tip first, then hit him again before he clicks it back. Side hits, downhill rams, Grinder: use everything. Good luck, eraser.'
+    text: Snap the tip, then hit him again before he clicks. Side hits, downhill rams, the Grinder, all of it. I'd help, but I'm a ruler.
     choices:
-    - text: For the homework!
+    - text: For the homework.
       next: -1
       action: 0
