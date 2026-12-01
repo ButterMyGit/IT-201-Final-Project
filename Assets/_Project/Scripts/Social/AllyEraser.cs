@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Feature 14 (Social, core): a rescued eraser. Up to three follow you; R toggles every ally
-/// between "follow" and "hold". Following allies charge pencils that come close and ram them.
+/// between "follow" and "hold". Allies ram pencils that come close and, when no pencil is near,
+/// erase scribbles around you for free, which keeps the Scribble Meter down.
 /// </summary>
 [RequireComponent(typeof(NavMeshAgent))]
 public class AllyEraser : MonoBehaviour, IRammable
@@ -19,9 +20,11 @@ public class AllyEraser : MonoBehaviour, IRammable
         Followers.Clear();
         HoldOrder = false;
         commandFrame = -1;
+        introShown = false;
     }
 
     private static int commandFrame = -1;
+    private static bool introShown;
 
     public const int MaxFollowers = 3;
 
@@ -32,6 +35,9 @@ public class AllyEraser : MonoBehaviour, IRammable
     [SerializeField] private float ramDamage = 15f;
     [SerializeField] private float ramCooldown = 1.4f;
     [SerializeField] private float warpDistance = 40f;
+    [Tooltip("Allies erase scribbles within this distance of the player (or of their hold point).")]
+    [SerializeField] private float eraseRadius = 9f;
+    [SerializeField] private float eraseCooldown = 1.2f;
     [Tooltip("While pinned, rams on the eraser's body go to this pushpin.")]
     [SerializeField] private PushPin pin;
 
@@ -41,6 +47,9 @@ public class AllyEraser : MonoBehaviour, IRammable
     private float boggedUntil;
     private Vector3 holdPoint;
     private int slot;
+    private GraphitePatch scribble;
+    private float nextErase;
+    private TextMesh holdMarker;
 
     public bool IsFreed { get; private set; }
     public bool IsFollowing => Followers.Contains(this);
@@ -84,11 +93,68 @@ public class AllyEraser : MonoBehaviour, IRammable
         {
             Followers.Add(this);
             slot = Followers.Count - 1;
-            HUD.Instance?.Toast($"{allyName} is free and joins you! ({Followers.Count}/{MaxFollowers})  R: follow/hold", 3f);
+            HUD.Instance?.Toast($"{allyName} is free. {Followers.Count} of {MaxFollowers} allies.", 3f);
         }
         else
         {
-            HUD.Instance?.Toast($"{allyName} is free, but you already lead {MaxFollowers} erasers. {allyName} will hold here.", 3f);
+            HUD.Instance?.Toast($"{allyName} is free, but {MaxFollowers} is your limit. {allyName} will wait here.", 3f);
+        }
+        if (!introShown)
+        {
+            introShown = true;
+            HUD.Instance?.ShowNotice("You have an ally",
+                $"{allyName} follows you and does two jobs:\n" +
+                "- Rams any pencil that gets close.\n" +
+                "- Erases scribbles near you, for free. That keeps the Scribble Meter down.\n\n" +
+                "R  Tell allies to hold here, or to follow you again.\n" +
+                "Up to three allies follow you at once.", 12f);
+        }
+        CreateHoldMarker();
+    }
+
+    /// <summary>A small "HOLD" label above the ally while it is holding position.</summary>
+    private void CreateHoldMarker()
+    {
+        var go = new GameObject("HoldMarker");
+        go.transform.SetParent(transform, false);
+        go.transform.localPosition = Vector3.up * 1.8f;
+        holdMarker = go.AddComponent<TextMesh>();
+        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        holdMarker.font = font;
+        go.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+        holdMarker.text = "HOLD";
+        holdMarker.fontSize = 64;
+        holdMarker.characterSize = 0.025f;
+        holdMarker.anchor = TextAnchor.MiddleCenter;
+        holdMarker.color = new Color(1f, 0.85f, 0.3f);
+        go.SetActive(false);
+    }
+
+    private void LateUpdate()
+    {
+        if (holdMarker == null)
+        {
+            return;
+        }
+        bool show = !IsFollowing || HoldOrder;
+        if (holdMarker.gameObject.activeSelf != show)
+        {
+            holdMarker.gameObject.SetActive(show);
+        }
+        Camera cam = Camera.main;
+        if (show && cam != null)
+        {
+            holdMarker.transform.rotation = Quaternion.LookRotation(holdMarker.transform.position - cam.transform.position);
+        }
+    }
+
+    /// <summary>A pencil jabbed this ally: it is knocked off balance for a moment.</summary>
+    public void Stagger(Vector3 direction)
+    {
+        Bog(1.5f);
+        if (agent.isOnNavMesh)
+        {
+            agent.Move(direction.normalized * 1.5f);
         }
     }
 
@@ -150,6 +216,12 @@ public class AllyEraser : MonoBehaviour, IRammable
             return;
         }
 
+        // No pencil to fight: erase the nearest scribble around the player (or the hold point).
+        if (TryErase(following ? player.position : holdPoint))
+        {
+            return;
+        }
+
         if (following)
         {
             Vector3 right = Vector3.Cross(Vector3.up, player.forward);
@@ -160,6 +232,28 @@ public class AllyEraser : MonoBehaviour, IRammable
         {
             agent.SetDestination(holdPoint);
         }
+    }
+
+    private bool TryErase(Vector3 around)
+    {
+        if (scribble == null || Vector3.Distance(scribble.transform.position, around) > eraseRadius * 1.3f)
+        {
+            scribble = GraphitePatch.NearestTo(around, eraseRadius);
+        }
+        if (scribble == null)
+        {
+            return false;
+        }
+        agent.SetDestination(scribble.transform.position);
+        Vector3 to = scribble.transform.position - transform.position;
+        to.y = 0f;
+        if (to.magnitude < 1.6f && Time.time >= nextErase)
+        {
+            nextErase = Time.time + eraseCooldown;
+            scribble.EraseByAlly();
+            scribble = null;
+        }
+        return true;
     }
 
     private PencilEnemy FindTarget(Vector3 around)
@@ -207,7 +301,7 @@ public class AllyEraser : MonoBehaviour, IRammable
         }
         if (Followers.Count > 0)
         {
-            HUD.Instance?.Toast(hold ? "Allies: HOLD here!" : "Allies: FOLLOW me!", 1.5f);
+            HUD.Instance?.Toast(hold ? "Allies holding position." : "Allies following.", 1.5f);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -44,6 +45,24 @@ public class HUD : MonoBehaviour
     private Text endTitle;
     private Text endBody;
     private Image damageFlash;
+    private GameObject controlsPanel;
+    private GameObject notice;
+    private Text noticeTitle;
+    private Text noticeBody;
+    private float noticeUntil;
+
+    public const string ControlsText =
+        "<b>WASD</b>   Move. Hard turns and sudden stops tip you over.\n" +
+        "<b>Mouse</b>   Look around\n" +
+        "<b>Space</b>   Tumble Dash. Rams hard and erases what you roll over.\n" +
+        "<b>Shift</b>   Brake. Erases the scribble under you. Costs Rubber.\n" +
+        "<b>Left click</b>   Crumb Shot (1 Rubber)\n" +
+        "<b>Right click</b>   Lay a Tape Trap where you aim\n" +
+        "<b>Q</b>   Send the Grinder at the pencil you aim at\n" +
+        "<b>E</b>   Talk, shop, pull out pushpins\n" +
+        "<b>R</b>   Allies: follow me / hold here\n" +
+        "<b>1-5</b>   Dialogue, shop and upgrade choices\n" +
+        "<b>Esc</b>   Free the cursor.  Click to take it back.";
     private float lastRubber = -1f;
 
     private void Awake()
@@ -75,6 +94,28 @@ public class HUD : MonoBehaviour
         endTitle.fontSize = 64;
         panel.SetActive(false);
         endPanel.SetActive(false);
+
+        // Hold Tab for every keybind. A dim reminder sits in the corner the whole game.
+        controlsPanel = CreatePanel("ControlsPanel", new Vector2(1100f, 640f), out Text controlsTitle, out Text controlsBody);
+        controlsTitle.text = "Controls";
+        controlsBody.text = ControlsText;
+        controlsBody.fontSize = 30;
+        controlsPanel.SetActive(false);
+        Text hint = CreateText("ControlsHint", root, 22, TextAnchor.LowerLeft, FontStyle.Normal);
+        Place(hint.rectTransform, new Vector2(0f, 0f), new Vector2(30f + 200f, 30f), new Vector2(400f, 30f));
+        hint.color = new Color(1f, 1f, 1f, 0.6f);
+        hint.text = "Hold Tab for controls";
+
+        // Short info card on the right (ally rescued, etc.). Does not pause the game.
+        notice = CreatePanel("Notice", new Vector2(620f, 330f), out noticeTitle, out noticeBody);
+        ((RectTransform)notice.transform).anchorMin = ((RectTransform)notice.transform).anchorMax = new Vector2(1f, 0.5f);
+        ((RectTransform)notice.transform).anchoredPosition = new Vector2(-30f - 310f, -40f);
+        noticeTitle.fontSize = 32;
+        noticeTitle.rectTransform.sizeDelta = new Vector2(-40f, 50f);
+        noticeBody.fontSize = 24;
+        noticeBody.rectTransform.offsetMin = new Vector2(28f, 20f);
+        noticeBody.rectTransform.offsetMax = new Vector2(-28f, -80f);
+        notice.SetActive(false);
         // Fixed bar order: Rubber, Scribble Meter, Grinder charge, Highlighter trust.
         GetBar("rubber", new Color(1f, 0.45f, 0.62f));
         GetBar("scribble", new Color(0.35f, 0.35f, 0.4f)).Set(0f, "Scribble Meter");
@@ -84,6 +125,17 @@ public class HUD : MonoBehaviour
 
     private void Update()
     {
+        Keyboard keyboard = Keyboard.current;
+        bool showControls = keyboard != null && keyboard.tabKey.isPressed && !endPanel.activeSelf;
+        if (controlsPanel.activeSelf != showControls)
+        {
+            controlsPanel.SetActive(showControls);
+        }
+        if (notice.activeSelf && Time.unscaledTime > noticeUntil)
+        {
+            notice.SetActive(false);
+        }
+
         if (toast.text.Length > 0 && Time.unscaledTime > toastUntil)
         {
             toast.text = string.Empty;
@@ -164,6 +216,15 @@ public class HUD : MonoBehaviour
         panel.SetActive(true);
     }
 
+    /// <summary>A short info card on the right side that closes itself.</summary>
+    public void ShowNotice(string title, string body, float seconds = 9f)
+    {
+        noticeTitle.text = title;
+        noticeBody.text = body;
+        noticeUntil = Time.unscaledTime + seconds;
+        notice.SetActive(true);
+    }
+
     public void HidePanel()
     {
         panel.SetActive(false);
@@ -172,6 +233,7 @@ public class HUD : MonoBehaviour
     public void ShowEnd(string title, string body)
     {
         panel.SetActive(false);
+        notice.SetActive(false);
         endTitle.text = title;
         endBody.text = body;
         endPanel.SetActive(true);

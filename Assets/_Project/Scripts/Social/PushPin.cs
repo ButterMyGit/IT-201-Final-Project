@@ -13,7 +13,7 @@ public class PushPin : Interactable, IRammable
     private bool popped;
 
     public Transform RamTarget => pinVisual != null ? pinVisual : transform;
-    public override string Prompt => $"Pull the pushpin out of {(pinned != null ? pinned.AllyName : "the eraser")}";
+    public override string Prompt => $"Free {(pinned != null ? pinned.AllyName : "the eraser")}. It will fight pencils and erase scribbles for you.";
     public override bool CanInteract => !popped;
 
     public bool TakeRam(float damage, HitZone zone, Vector3 hitPoint, Vector3 hitDirection, GameObject source)

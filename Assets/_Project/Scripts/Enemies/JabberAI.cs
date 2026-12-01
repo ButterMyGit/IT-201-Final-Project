@@ -80,6 +80,8 @@ public class JabberAI : MonoBehaviour
             return;
         }
         agent.isStopped = false;
+        // Allies draw attention: a freed ally that is clearly closer becomes the target.
+        player = PickTarget(player);
 
         Vector3 toPlayer = player.position - transform.position;
         toPlayer.y = 0f;
@@ -161,10 +163,21 @@ public class JabberAI : MonoBehaviour
         {
             return;
         }
-        Collider[] hits = Physics.OverlapSphere(pencil.TipPosition, 0.7f * pencil.Body.lossyScale.x, LayerMask.GetMask("Player"),
+        Collider[] hits = Physics.OverlapSphere(pencil.TipPosition, 0.7f * pencil.Body.lossyScale.x, LayerMask.GetMask("Player", "Ally"),
             QueryTriggerInteraction.Ignore);
         foreach (Collider hit in hits)
         {
+            AllyEraser ally = hit.GetComponentInParent<AllyEraser>();
+            if (ally != null)
+            {
+                if (ally.IsFreed)
+                {
+                    jabLanded = true;
+                    ally.Stagger(jabDirection);
+                    return;
+                }
+                continue;
+            }
             EraserRubber rubber = hit.GetComponentInParent<EraserRubber>();
             if (rubber == null)
             {
@@ -184,6 +197,26 @@ public class JabberAI : MonoBehaviour
     /// <summary>Hook for subclasses (Stabbers impale instead).</summary>
     protected virtual void OnJabLanded(EraserRubber rubber)
     {
+    }
+
+    private Transform PickTarget(Transform player)
+    {
+        Transform best = player;
+        float bestDistance = Vector3.Distance(player.position, transform.position) - 3f; // slight preference for the player
+        foreach (AllyEraser ally in AllyEraser.Followers)
+        {
+            if (ally == null || !ally.IsFreed)
+            {
+                continue;
+            }
+            float d = Vector3.Distance(ally.transform.position, transform.position);
+            if (d < bestDistance && d < sightRange && Vector3.Distance(Home, ally.transform.position) < LeashRadius)
+            {
+                bestDistance = d;
+                best = ally.transform;
+            }
+        }
+        return best;
     }
 
     private void Enter(State next, float duration)
